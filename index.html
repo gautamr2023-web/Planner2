@@ -25,6 +25,7 @@
   --line:#DCE0E8; --line-strong:#B2B9C7;
   --s-p:#2F6FDE; --s-c:#C25A00; --s-m:#7B45C9; --s-t:#12161E; --s-r:#8A92A3;
   --on-sub:#FFFFFF; --ok:#13744B; --over:#C42B2B;
+  --x-red:#C7372F; --x-amber:#A8650A; --x-green:#13744B; --x-teal:#0F7C8A; --x-blue:#2F6FDE; --x-purple:#7B45C9; --x-pink:#C2347F; --x-grey:#5A6272; --on-x:#FFFFFF;
   --plan:color-mix(in srgb,var(--ink) 26%,transparent);
   --over-fill:color-mix(in srgb,var(--over) 62%,transparent);
   --shadow:0 2px 4px rgba(18,22,30,.08),0 14px 40px rgba(18,22,30,.18);
@@ -36,6 +37,7 @@
     --line:#272D39; --line-strong:#3B4352;
     --s-p:#4A8FEB; --s-c:#E0672C; --s-m:#9085E9; --s-t:#E8EBF2; --s-r:#8590A3;
     --on-sub:#0B0E14; --ok:#46C58B; --over:#FF7A7A;
+    --x-red:#FF7A72; --x-amber:#F2B544; --x-green:#46C58B; --x-teal:#4CC3D1; --x-blue:#4A8FEB; --x-purple:#9085E9; --x-pink:#F27BB5; --x-grey:#A3ABBA; --on-x:#0B0E14;
     --shadow:0 2px 4px rgba(0,0,0,.4),0 14px 40px rgba(0,0,0,.55);
     color-scheme:dark;
   }
@@ -45,6 +47,7 @@
   --line:#272D39; --line-strong:#3B4352;
   --s-p:#4A8FEB; --s-c:#E0672C; --s-m:#9085E9; --s-t:#E8EBF2; --s-r:#8590A3;
   --on-sub:#0B0E14; --ok:#46C58B; --over:#FF7A7A;
+    --x-red:#FF7A72; --x-amber:#F2B544; --x-green:#46C58B; --x-teal:#4CC3D1; --x-blue:#4A8FEB; --x-purple:#9085E9; --x-pink:#F27BB5; --x-grey:#A3ABBA; --on-x:#0B0E14;
   --shadow:0 2px 4px rgba(0,0,0,.4),0 14px 40px rgba(0,0,0,.55);
   color-scheme:dark;
 }
@@ -658,6 +661,22 @@ body.has-ex{padding-bottom:230px}
 .xh4{margin:14px 0 6px;font-size:13px}
 .xca{margin:10px 0 0;font-size:12.5px;color:var(--ink-2)}.xca b{color:var(--ink)}
 @media (max-width:520px){.xtr{grid-template-columns:minmax(0,1fr) 48px}.xtr .xtt{grid-column:1/-1;order:3}body.has-ex{padding-bottom:300px}}
+/* exam colours */
+.btn[aria-pressed="true"]{background:var(--surface-2);border-color:var(--ink-2)}
+.xdc{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--xc);margin-right:6px;flex:none}
+.xdc.big{width:20px;height:20px;margin:0}
+.xsw .kb{padding:5px 9px}.xsw input:checked+.kb .xdc{box-shadow:0 0 0 2px var(--bg)}
+.xleg{display:flex;flex-wrap:wrap;gap:6px 16px;padding:8px 12px;border-bottom:1px solid var(--line);font-size:12px;font-weight:600;color:var(--ink-2);background:var(--surface)}
+.xleg span{display:inline-flex;align-items:center}
+.cell.xday{background:color-mix(in srgb,var(--xc) 15%,var(--surface));box-shadow:inset 0 4px 0 var(--xc)}
+.cell.xday:hover{background:color-mix(in srgb,var(--xc) 24%,var(--surface))}
+.cell.xday.out{background:color-mix(in srgb,var(--xc) 8%,var(--surface-2))}
+.wc.xday .wh{background:color-mix(in srgb,var(--xc) 15%,var(--surface));box-shadow:inset 0 4px 0 var(--xc)}
+.tpill.x{background:var(--xc);border-color:var(--xc);color:var(--on-x)}
+.blk.k-T.xc{background:var(--xc);border-color:var(--xc);color:var(--on-x)}
+.blk.k-T.xc .chip{background:var(--on-x);color:var(--xc)}
+.blk.k-T.xc .chk.on{background:var(--on-x);border-color:var(--on-x);color:var(--xc)}
+.blk.k-T.xc .btn,.blk.k-T.xc .mvb{color:var(--on-x);border-color:color-mix(in srgb,var(--on-x) 45%,transparent)}
 @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
 </style>
 </head>
@@ -1189,7 +1208,7 @@ function renderControls(){
   else if(ui.view==='tests')h+='<h2 class="th">Tests and results</h2><span class="sp"></span><button class="btn" data-act="import">Import schedule</button><button class="btn pri" data-act="add-test">+ Add test</button>';
   else if(ui.view==='review'&&ui.rv==='insights')h+='<h2 class="th">Review</h2><span class="sp"></span><button class="btn" data-act="free-open">Study now</button><button class="btn pri" data-act="plan-open">Plan my day</button>';
   else h+='<div class="nav"><button class="ib" data-act="prev" aria-label="Previous">\u2039</button><h2>'+periodLabel()+'</h2><button class="ib" data-act="next" aria-label="Next">\u203a</button></div>'+
-    '<button class="btn" data-act="today">Today</button><span class="sp"></span>'+
+    '<button class="btn" data-act="today">Today</button><button class="btn" data-act="xc-toggle" aria-pressed="'+ui.xc+'" title="Colour the days that have a test">Exam colours</button><span class="sp"></span>'+
     '<button class="btn" data-act="free-open" title="Start a stopwatch without planning anything">Study now</button><button class="btn pri" data-act="plan-open">Plan my day</button><button class="btn" data-act="add" data-date="'+ui.sel+'">+ Add task</button>';
   $('#controls').innerHTML=h;
 }
@@ -1224,17 +1243,17 @@ function monthHTML(){
   var x=parse(ui.sel),Y=x.getFullYear(),M=x.getMonth(),first=iso(new Date(Y,M,1)),dim=new Date(Y,M+1,0).getDate();
   var start=addDays(first,-dow(first)),rows=Math.ceil((dow(first)+dim)/7),S=state.settings,out='';
   for(var i=0;i<rows*7;i++){
-    var d=addDays(start,i),st=dayStats(d),dd=parse(d),isOut=dd.getMonth()!==M;
-    out+='<button class="cell'+(isOut?' out':'')+(d===TODAY?' today':'')+(d===ui.sel?' sel':'')+'" data-act="pick" data-date="'+d+'" data-drop="'+d+'" aria-label="'+longDate(d)+(st.study?', '+hh(st.study)+' planned':'')+'">'+
+    var d=addDays(start,i),st=dayStats(d),dd=parse(d),isOut=dd.getMonth()!==M,xd=exDay(d);
+    out+='<button class="cell'+(isOut?' out':'')+(d===TODAY?' today':'')+(d===ui.sel?' sel':'')+(xd?' xday':'')+'" data-act="pick" data-date="'+d+'" data-drop="'+d+'"'+(xd?' style="--xc:var(--x-'+xd+')"':'')+' aria-label="'+longDate(d)+(st.study?', '+hh(st.study)+' planned':'')+'">'+
       '<span class="ct"><span class="dn num">'+dd.getDate()+'</span><span class="hrs num '+hrsClass(st.study)+'">'+(st.study?hh(st.study):'')+'</span></span>'+
       bubbles(st.study,st.done,'')+
       testPill(d)+'<span class="cf"><span class="cnt num">'+(st.n?st.nd+'/'+st.n+' done':'')+'</span><span class="hrs hm num '+hrsClass(st.study)+'">'+(st.study?hh(st.study):'')+'</span>'+(d===S.exam?'<em class="tag">JEE Main</em>':'')+'</span></button>';
   }
-  return '<div class="mh">'+DAYS.map(function(n){return '<span>'+n+'</span>'}).join('')+'</div><div class="mg">'+out+'</div>';
+  return exLegend(start,rows*7)+'<div class="mh">'+DAYS.map(function(n){return '<span>'+n+'</span>'}).join('')+'</div><div class="mg">'+out+'</div>';
 }
 function cardHTML(t,cls){
   var tn=t.done?0:tierOf(t);
-  return '<div class="blk '+cls+' k-'+t.kind+(t.done?' done':'')+(tn>1?' t'+tn:'')+'" data-drag="'+t.id+'" draggable="true">'+
+  return '<div class="blk '+cls+' k-'+t.kind+(t.done?' done':'')+(tn>1?' t'+tn:'')+exCls(t)+'" data-drag="'+t.id+'" draggable="true"'+exSt(t)+'>'+
     '<span class="chip">'+(t.kind==='R'?'R':t.kind)+'</span>'+
     '<button class="cbody" data-act="edit" data-id="'+t.id+'"><b>'+esc(t.title)+'</b><small class="num">'+(t.date?range(t.start,t.start+t.dur)+' · ':'')+dur(t.dur)+' · '+esc(t.type)+resNote(t)+logNote(t)+tierNote(t)+'</small></button>'+
     (cls==='row'&&t.date===TODAY&&!t.done&&t.kind!=='R'?'<button class="mvb" data-act="timer-start" data-id="'+t.id+'" aria-label="Start a timer for “'+esc(t.title)+'”" title="Start timer">'+PLAY+'</button>':'')+
@@ -1247,13 +1266,13 @@ function chkHTML(t){return '<button class="chk'+(t.done?' on':'')+'" data-act="t
 function weekHTML(){
   var a=startOfWeek(ui.sel),out='';
   for(var i=0;i<7;i++){
-    var d=addDays(a,i),st=dayStats(d),list=onDay(d);
-    out+='<div class="wc'+(d===ui.sel?' sel':'')+(d===TODAY?' today':'')+'" data-drop="'+d+'">'+
+    var d=addDays(a,i),st=dayStats(d),list=onDay(d),xd=exDay(d);
+    out+='<div class="wc'+(d===ui.sel?' sel':'')+(d===TODAY?' today':'')+(xd?' xday':'')+'" data-drop="'+d+'"'+(xd?' style="--xc:var(--x-'+xd+')"':'')+'>'+
       '<button class="wh" data-act="pick" data-date="'+d+'"><span class="row1"><b class="num">'+DAYS[i]+' '+parse(d).getDate()+'</b><span class="hrs num '+hrsClass(st.study)+'">'+(st.study?hh(st.study):'')+'</span></span>'+bubbles(st.study,st.done,'')+'</button>'+
       '<div class="wl">'+list.map(function(t){return cardHTML(t,'wcard')}).join('')+
       '<button class="wadd" data-act="add" data-date="'+d+'">+ Add</button></div></div>';
   }
-  return '<div class="wk"><div class="wg">'+out+'</div></div>';
+  return '<div class="wk">'+exLegend(a,7)+'<div class="wg">'+out+'</div></div>';
 }
 function layoutCols(list){
   var res={},cluster=[],cEnd=0;
@@ -1287,7 +1306,7 @@ function dayHTML(){
     var top=Math.max(0,(t.start-T0)/60*HP),ht=Math.max(12,t.dur/60*HP-2),l=L[t.id]||{col:0,n:1};
     var size=t.dur<=20?' xs':t.dur<45?' sm':'';
     var tn=t.done?0:tierOf(t);
-    h+='<div class="blk tb k-'+t.kind+(t.done?' done':'')+(tn>1?' t'+tn:'')+size+'" data-id="'+t.id+'" style="top:'+top+'px;height:'+ht+'px;left:calc('+(l.col/l.n*100)+'% + 2px);width:calc('+(100/l.n)+'% - 4px)">'+
+    h+='<div class="blk tb k-'+t.kind+(t.done?' done':'')+(tn>1?' t'+tn:'')+size+exCls(t)+'" data-id="'+t.id+'" style="'+(t.test&&ui.xc?'--xc:var(--x-'+exKey(t)+');':'')+'top:'+top+'px;height:'+ht+'px;left:calc('+(l.col/l.n*100)+'% + 2px);width:calc('+(100/l.n)+'% - 4px)">'+
       '<span class="grip" data-grip="1" aria-hidden="true"></span><span class="chip">'+t.kind+'</span>'+
       '<button class="cbody" data-act="edit" data-id="'+t.id+'"><b>'+esc(t.title)+'</b><small class="num">'+range(t.start,t.start+t.dur)+' · '+dur(t.dur)+' · '+esc(t.type)+resNote(t)+logNote(t)+tierNote(t)+'</small></button>'+
       chkHTML(t)+'<span class="rs" data-resize="1" aria-hidden="true"></span></div>';
@@ -2570,8 +2589,30 @@ var TEST_KINDS={
   part:{label:'Part test',short:'Part test',dur:120,max:200,start:960,subs:'PCM'},
   chapter:{label:'Chapter test',short:'Chapter',dur:60,max:100,start:960,subs:'PCM'}
 };
+var XCOLS=[['red','Red'],['amber','Amber'],['green','Green'],['teal','Teal'],['blue','Blue'],['purple','Purple'],['pink','Pink'],['grey','Grey']];
+var XDEF={full:'red',part:'amber',chapter:'teal'},XPRI={full:0,part:1,chapter:2};
+try{ui.xc=localStorage.getItem('jee-planner-xc')!=='0'}catch(e){ui.xc=true}
+function exKey(t){var c=t.test&&t.test.c;return XCOLS.some(function(x){return x[0]===c})?c:(XDEF[t.test&&t.test.k]||'grey')}
+function exSt(t){return t.test&&ui.xc?' style="--xc:var(--x-'+exKey(t)+')"':''}
+function exCls(t){return t.test&&ui.xc?' xc':''}
+function exDay(d){
+  if(!ui.xc)return null;
+  var ts=onDay(d).filter(isTest);if(!ts.length)return null;
+  ts.sort(function(a,b){return (XPRI[a.test.k]||0)-(XPRI[b.test.k]||0)});
+  return exKey(ts[0]);
+}
+function exLegend(from,n){
+  if(!ui.xc)return '';
+  var seen={},items=[],i;
+  for(i=0;i<n;i++)onDay(addDays(from,i)).filter(isTest).forEach(function(t){
+    var key=exKey(t),lab=t.test.c?XCOLS.filter(function(x){return x[0]===key})[0][1]:TEST_KINDS[t.test.k].label,id=key+'|'+lab;
+    if(!seen[id]){seen[id]=1;items.push([key,lab])}
+  });
+  if(!items.length)return '';
+  return '<div class="xleg" role="group" aria-label="Exam colours">'+items.map(function(x){return '<span><i class="xdc" style="--xc:var(--x-'+x[0]+')"></i>'+esc(x[1])+'</span>'}).join('')+'</div>';
+}
 var SERIES={tot:{label:'Total',cls:'s-tot'},P:{label:'Physics',cls:'s-P'},C:{label:'Chemistry',cls:'s-C'},M:{label:'Maths',cls:'s-M'}};
-var cloneTest=function(x){return {k:x.k,max:x.max,subs:x.subs,syl:x.syl||'',res:null}};
+var cloneTest=function(x){var o={k:x.k,max:x.max,subs:x.subs,syl:x.syl||'',res:null};if(x.c)o.c=x.c;return o};
 var isTest=function(t){return !!t.test};
 var allTests=function(){return state.tasks.filter(isTest)};
 var byWhen=function(a,b){return a.date<b.date?-1:a.date>b.date?1:a.start-b.start};
@@ -2596,7 +2637,7 @@ function testPill(d){
   var ts=onDay(d).filter(isTest);
   if(!ts.length)return '';
   ts.sort(byWhen);
-  var shown=ts.slice(0,2).map(function(t){return '<span class="tpill" title="'+esc(t.title)+'">'+esc(t.title)+'</span>'}).join('');
+  var shown=ts.slice(0,2).map(function(t){return '<span class="tpill'+(ui.xc?' x':'')+'" title="'+esc(t.title)+'"'+exSt(t)+'>'+esc(t.title)+'</span>'}).join('');
   return '<span class="tps">'+shown+(ts.length>2?'<span class="tpill">+'+(ts.length-2)+' more</span>':'')+'</span>';
 }
 function resNote(t){var p=pctOf(t);return p==null?'':' · '+pc(p)}
@@ -2670,7 +2711,7 @@ function testsTable(res){
     var when=r?'':(dd<0?'<small><span class="pill over">Awaiting result</span></small>':'<small>'+(dd===0?'Today':'In '+dd+' day'+(dd>1?'s':''))+'</small>');
     var sc=function(k,l){if(t.test.subs.indexOf(k)<0)return '<td class="n mut e">–</td>';var v=subVal(t,k);return '<td class="n'+(v==null?' e':'')+'" data-l="'+l+'">'+(v==null?'<span class="mut">—</span>':v)+'</td>'};
     return '<tr><td class="dt num">'+dmon(t.date)+when+'</td>'+
-      '<td class="nm"><b>'+esc(t.title)+'</b><small>'+TEST_KINDS[t.test.k].label+' · '+clock(t.start)+' · '+dur(t.dur)+(t.test.syl?' · '+esc(t.test.syl):'')+'</small></td>'+
+      '<td class="nm"><b>'+(ui.xc?'<i class="xdc" style="--xc:var(--x-'+exKey(t)+')"></i>':'')+esc(t.title)+'</b><small>'+TEST_KINDS[t.test.k].label+' · '+clock(t.start)+' · '+dur(t.dur)+(t.test.syl?' · '+esc(t.test.syl):'')+'</small></td>'+
       '<td class="n" data-l="Marks">'+(r?r.tot+'<span class="mut"> / '+t.test.max+'</span>':'<span class="mut">/ '+t.test.max+'</span>')+'</td>'+
       '<td class="n'+(p==null?' e':'')+'" data-l="Score">'+(p==null?'<span class="mut">—</span>':pc(p))+'</td>'+sc('P','Phy')+sc('C','Chem')+sc('M','Maths')+
       '<td class="n'+(r&&r.rank?'':' e')+'" data-l="Rank">'+(r&&r.rank?r.rank+(r.of?'<span class="mut"> / '+r.of+'</span>':''):'<span class="mut">—</span>')+'</td>'+
@@ -2815,10 +2856,13 @@ function openTestForm(o){
   ui.overlay={kind:'test',id:t?t.id:null};
   var kinds=Object.keys(TEST_KINDS).map(function(x){return '<label class="kopt"><input type="radio" name="tk" value="'+x+'"'+(v.k===x?' checked':'')+'><span class="kb">'+TEST_KINDS[x].label+'</span></label>'}).join('');
   var subs=['P','C','M','O'].map(function(s){return '<label class="kopt k-'+s+'"><input type="checkbox" name="sub" value="'+s+'"'+(v.subs.indexOf(s)>=0?' checked':'')+'><span class="kb"><span class="chip">'+s+'</span>'+SUBS[s]+'</span></label>'}).join('');
+  var curc=tt&&tt.c&&XCOLS.some(function(x){return x[0]===tt.c})?tt.c:'';
+  var xcols='<label class="kopt xsw"><input type="radio" name="xc" value=""'+(!curc?' checked':'')+'><span class="kb" title="Follows the test type">Auto</span></label>'+XCOLS.map(function(x){return '<label class="kopt xsw"><input type="radio" name="xc" value="'+x[0]+'"'+(curc===x[0]?' checked':'')+' aria-label="'+x[1]+'"><span class="kb" title="'+x[1]+'"><i class="xdc big" style="--xc:var(--x-'+x[0]+')"></i></span></label>'}).join('');
   openOv('<form class="sheet" id="xf" novalidate role="dialog" aria-modal="true" aria-labelledby="xfh" autocomplete="off">'+
     '<h3 id="xfh">'+(t?'Edit test':'New test')+'</h3>'+
     '<label class="f">Name<input id="xf-name" name="name" maxlength="80" placeholder="e.g. Full test 5 (JEE Main pattern)" value="'+esc(v.name)+'"></label>'+
     '<fieldset class="kinds"><legend>Type</legend>'+kinds+'</fieldset>'+
+    '<fieldset class="kinds"><legend>Colour in the calendar</legend>'+xcols+'</fieldset>'+
     '<div class="grid3"><label class="f">Day<input type="date" id="xf-date" name="date" value="'+v.date+'"></label>'+
     '<label class="f">Start<input type="time" id="xf-start" name="start" step="900" value="'+pad(Math.floor(v.start/60))+':'+pad(v.start%60)+'"></label>'+
     '<label class="f">Minutes<input type="number" id="xf-dur" name="dur" min="15" max="480" step="15" value="'+v.dur+'"></label></div>'+
@@ -2850,7 +2894,7 @@ function addAnalysis(id){
 function saveTest(form){
   var fd=new FormData(form),id=ui.overlay&&ui.overlay.id,k=String(fd.get('tk')||'full'),D=TEST_KINDS[k];
   var picked=fd.getAll('sub'),subs=['P','C','M','O'].filter(function(s){return picked.indexOf(s)>=0}).join('');
-  var date=String(fd.get('date')||'');
+  var date=String(fd.get('date')||''),xcv=String(fd.get('xc')||'');
   if(!date)return showErr(form,'Pick the day of the test.','#xf-date');
   if(!subs)return showErr(form,'Pick at least one subject.');
   var max=+fd.get('max');
@@ -2862,9 +2906,10 @@ function saveTest(form){
   ui.sel=date;closeOv();
   mutate(function(){
     var t=id&&get(id);
-    if(t){t.title=name;t.type=D.label;t.date=date;t.start=start;t.dur=d;t.sample=false;t.test.k=k;t.test.max=max;t.test.subs=subs;t.test.syl=syl}
+    if(t){t.title=name;t.type=D.label;t.date=date;t.start=start;t.dur=d;t.sample=false;t.test.k=k;t.test.max=max;t.test.subs=subs;t.test.syl=syl;if(xcv)t.test.c=xcv;else delete t.test.c}
     else{
       var nt={id:uid(),title:name,kind:'T',type:D.label,date:date,start:start,dur:d,done:false,sample:false,test:{k:k,max:max,subs:subs,syl:syl,res:null}};
+      if(xcv)nt.test.c=xcv;
       state.tasks.push(nt);
       if(fd.get('ana')==='on')analysisFor(nt);
     }
@@ -3234,6 +3279,7 @@ document.addEventListener('click',function(e){
       if(ui.view==='month'){var day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+dir);d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));ui.sel=iso(d)}
       else ui.sel=addDays(ui.sel,(ui.view==='week'||ui.view==='review'?7:1)*dir);
       ui.menu=ui.confirm=null;render();break}
+    case 'xc-toggle':ui.xc=!ui.xc;try{localStorage.setItem('jee-planner-xc',ui.xc?'1':'0')}catch(e){}render();break;
     case 'today':ui.sel=TODAY;ui.menu=ui.confirm=null;render();break;
     case 'pick':ui.sel=el.dataset.date;ui.menu=ui.confirm=null;render();break;
     case 'add':openTaskForm({date:el.dataset.date||ui.sel});break;

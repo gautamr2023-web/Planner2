@@ -678,6 +678,20 @@ body.has-ex{padding-bottom:230px}
 .blk.k-T.xc .chk.on{background:var(--on-x);border-color:var(--on-x);color:var(--xc)}
 .blk.k-T.xc .btn,.blk.k-T.xc .mvb{color:var(--on-x);border-color:color-mix(in srgb,var(--on-x) 45%,transparent)}
 /* find tasks */
+.fdw{position:fixed;z-index:40;right:16px;bottom:16px;width:min(380px,calc(100% - 24px));max-height:min(70vh,640px);display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line-strong);border-radius:12px;box-shadow:var(--shadow)}
+.fdw.min{max-height:none}.fdw.min .fdb{display:none}
+.fdw.dragging-win{opacity:.92}
+.fdt{display:flex;align-items:center;gap:8px;padding:9px 10px 9px 14px;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;border-bottom:1px solid var(--line)}
+.fdw.min .fdt{border-bottom:0}
+.fdt b{flex:1;font-size:14px}
+.fdt .mvb{opacity:1}
+.fdb{display:flex;flex-direction:column;gap:8px;padding:10px 12px 12px;overflow-y:auto;min-height:0}
+.fdw .fdr{max-height:none;overflow:visible}
+.fdw .blk.row{cursor:grab;touch-action:pan-y}
+.fdw .blk.row .grip{touch-action:none;cursor:grab}
+.fdw .bk-btns{flex-direction:column}
+.fdghost{position:fixed;z-index:80;pointer-events:none;max-width:260px;padding:7px 12px;border-radius:8px;background:var(--ink);color:var(--bg);font-weight:600;font-size:13px;box-shadow:var(--shadow);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:640px){.fdw{right:8px;left:8px;width:auto;bottom:8px;max-height:46vh}}
 .fdh{display:flex;gap:8px;align-items:center}
 .fdh input[type=search]{flex:1;height:40px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);padding:0 12px;font-size:15px;min-width:0}
 .fdc{display:flex;flex-direction:column;gap:8px}
@@ -1648,16 +1662,17 @@ function fdCtl(){
   all.forEach(function(t){if(types.indexOf(t.type)<0)types.push(t.type)});types.sort();
   var chip=function(k,v,txt){return '<button type="button" class="fchip" data-act="fd-set" data-k="'+k+'" data-v="'+v+'" aria-pressed="'+(String(f[k])===String(v))+'">'+txt+'</button>'};
   var sel=function(k,label,opts){return '<label><span>'+label+'</span><select data-fd="'+k+'">'+opts.map(function(o){return '<option value="'+o[0]+'"'+(String(f[k])===String(o[0])?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')+'</select></label>'};
+  var dirtyN=(f.from||f.to?1:0)+(f.type!=='all'?1:0)+(f.st!=='any'?1:0);
   var wk=startOfWeek(TODAY);
   var pre=function(a,b,txt){return '<button type="button" class="fchip" data-act="fd-range" data-a="'+a+'" data-b="'+b+'" aria-pressed="'+(f.from===a&&f.to===b)+'">'+txt+'</button>'};
   return '<div class="fchips" role="group" aria-label="Where">'+chip('scope','all','Everything')+chip('scope','bank','Bank only')+chip('scope','sched','On the calendar')+'</div>'+
     '<div class="fchips" role="group" aria-label="Subject">'+chip('kind','all','All subjects')+chip('kind','P','Physics')+chip('kind','C','Chemistry')+chip('kind','M','Maths')+chip('kind','T','Tests')+chip('kind','O','School')+'</div>'+
-    '<div class="fchips" role="group" aria-label="Dates">'+pre('','','Any date')+pre(TODAY,TODAY,'Today')+pre(wk,addDays(wk,6),'This week')+pre(TODAY,addDays(TODAY,7),'Next 7 days')+pre(addDays(TODAY,-7),addDays(TODAY,-1),'Past 7 days')+'</div>'+
+    '<div class="fchips"><button type="button" class="fchip" data-act="fd-more" aria-expanded="'+!!ui.fdmore+'">'+(ui.fdmore?'Fewer filters':'More filters')+(dirtyN?' \u00b7 '+dirtyN:'')+'</button>'+(f.q||dirtyN||f.scope!=='all'||f.kind!=='all'?'<button type="button" class="fchip" data-act="fd-reset">Reset</button>':'')+'</div>'+
+    (ui.fdmore?'<div class="fchips" role="group" aria-label="Dates">'+pre('','','Any date')+pre(TODAY,TODAY,'Today')+pre(wk,addDays(wk,6),'This week')+pre(TODAY,addDays(TODAY,7),'Next 7 days')+pre(addDays(TODAY,-7),addDays(TODAY,-1),'Past 7 days')+'</div>'+
     '<div class="fdd"><label><span>From</span><input type="date" data-fd="from" value="'+f.from+'"></label><label><span>To</span><input type="date" data-fd="to" value="'+f.to+'"></label>'+
     sel('type','Type',[['all','Any']].concat(types.map(function(x){return [x,x]})))+
     sel('st','Status',[['any','Any'],['pending','Not done'],['done','Done'],['missed','Carried over']])+
-    sel('sort','Sort',[['date','Date, soonest'],['new','Date, latest'],['title','Name']])+
-    '<button type="button" class="btn sm" data-act="fd-reset">Reset</button></div>';
+    sel('sort','Sort',[['date','Date, soonest'],['new','Date, latest'],['title','Name']])+'</div>':'');
 }
 function fdRes(){
   var l=fdList(),n=state.tasks.filter(function(t){return t.kind!=='R'}).length;
@@ -1665,17 +1680,62 @@ function fdRes(){
   if(!l.length)return h+'<p class="empty">Nothing matches. Clear a filter or try fewer words.</p>';
   return h+'<div class="fdr">'+l.slice(0,80).map(function(t){
     var bk=!t.date,sz=snoozed(t),when=bk?'In the bank'+(t.from?' · '+ageOf(t)+' days old':'')+(sz?' · snoozed':''):dmon(t.date)+' · '+clock(t.start);
-    return '<div class="blk row k-'+t.kind+(t.done?' done':'')+'"><span class="chip">'+t.kind+'</span><button class="cbody" data-act="edit" data-id="'+t.id+'"><b>'+esc(t.title)+'</b><small class="num"><span class="mt">'+when+'</span> · '+dur(t.dur)+' · '+esc(t.type)+(t.done?' · done':'')+'</small></button>'+
+    return '<div class="blk row k-'+t.kind+(t.done?' done':'')+'" data-drag="'+t.id+'" draggable="true"><span class="grip" data-fdg="'+t.id+'" aria-label="Drag onto a day or a time"></span><span class="chip">'+t.kind+'</span><button class="cbody" data-act="edit" data-id="'+t.id+'"><b>'+esc(t.title)+'</b><small class="num"><span class="mt">'+when+'</span> · '+dur(t.dur)+' · '+esc(t.type)+(t.done?' · done':'')+'</small></button>'+
       '<span class="bbtns bk-btns">'+(bk?'<button class="btn sm" data-act="fd-place" data-id="'+t.id+'">Next free slot</button>':'<button class="btn sm" data-act="fd-goto" data-date="'+t.date+'">Go to day</button>')+'</span></div>';
   }).join('')+'</div>'+(l.length>80?'<p class="hint">Showing the first 80. Narrow the filters to see the rest.</p>':'');
 }
 function openFind(){
-  openOv('<div class="sheet wide" id="fd" role="dialog" aria-modal="true" aria-labelledby="fdh">'+
-    '<h3 id="fdh">Find tasks</h3><div class="fdh"><input id="fd-q" type="search" maxlength="60" placeholder="Search by name, type, subject or date" aria-label="Search tasks" value="'+esc(ui.fd.q)+'"></div>'+
-    '<div class="fdc" id="fd-ctl">'+fdCtl()+'</div><div id="fd-res">'+fdRes()+'</div>'+
-    '<div class="actions"><span class="sp"></span><button type="button" class="btn" data-act="close-ov">Close</button></div></div>','#fd-q');
+  var w=$('#fdw');
+  if(w){var q=$('#fd-q');if(q)q.focus();w.classList.remove('min');return}
+  w=document.createElement('div');w.id='fdw';w.className='fdw';w.setAttribute('role','dialog');w.setAttribute('aria-label','Find tasks');
+  w.innerHTML='<div class="fdt" data-fdh="1"><b>Find tasks</b><button class="mvb" data-act="fd-min" aria-label="Collapse" title="Collapse">\u2013</button><button class="mvb" data-act="fd-close" aria-label="Close" title="Close">\u2715</button></div>'+
+    '<div class="fdb"><input id="fd-q" type="search" maxlength="60" placeholder="Search by name, type, subject or date" aria-label="Search tasks" class="fdq" value="'+esc(ui.fd.q)+'">'+
+    '<p class="hint" style="margin:0">Drag a task by its handle onto a day, or onto a time on the Day view.</p>'+
+    '<div class="fdc" id="fd-ctl">'+fdCtl()+'</div><div id="fd-res">'+fdRes()+'</div></div>';
+  document.body.appendChild(w);
+  if(ui.fdpos){w.style.left=ui.fdpos.x+'px';w.style.top=ui.fdpos.y+'px';w.style.right='auto';w.style.bottom='auto'}
+  var q=$('#fd-q');if(q)q.focus();
 }
+function closeFind(){var w=$('#fdw');if(w)w.remove()}
 function fdRefresh(c){var r=$('#fd-res');if(!r)return;if(c&&$('#fd-ctl'))$('#fd-ctl').innerHTML=fdCtl();r.innerHTML=fdRes()}
+/* the Find window: drag it by its title bar, and drag results out of it with the handle (touch) or the row (mouse) */
+var fdwD=null,fdG=null;
+document.addEventListener('pointerdown',function(e){
+  var h=e.target.closest&&e.target.closest('[data-fdh]');
+  if(h&&!e.target.closest('button')){var w=$('#fdw'),r=w.getBoundingClientRect();fdwD={w:w,dx:e.clientX-r.left,dy:e.clientY-r.top,pid:e.pointerId};w.classList.add('dragging-win');try{h.setPointerCapture(e.pointerId)}catch(x){}return}
+  var g=e.target.closest&&e.target.closest('[data-fdg]');
+  if(g&&e.pointerType!=='mouse'){var t=get(g.dataset.fdg);if(!t)return;fdG={id:t.id,title:t.title,pid:e.pointerId,moved:false,x:e.clientX,y:e.clientY,el:g};try{g.setPointerCapture(e.pointerId)}catch(x){}}
+});
+document.addEventListener('pointermove',function(e){
+  if(fdwD&&e.pointerId===fdwD.pid){
+    var w=fdwD.w,x=Math.max(0,Math.min(innerWidth-w.offsetWidth,e.clientX-fdwD.dx)),y=Math.max(0,Math.min(innerHeight-40,e.clientY-fdwD.dy));
+    w.style.left=x+'px';w.style.top=y+'px';w.style.right='auto';w.style.bottom='auto';ui.fdpos={x:x,y:y};e.preventDefault();return;
+  }
+  if(!fdG||e.pointerId!==fdG.pid)return;
+  if(!fdG.moved){if(Math.abs(e.clientX-fdG.x)+Math.abs(e.clientY-fdG.y)<6)return;fdG.moved=true;var gh=document.createElement('div');gh.className='fdghost';gh.id='fdghost';gh.textContent=fdG.title;document.body.appendChild(gh);var fw=$('#fdw');if(fw)fw.style.opacity='.55'}
+  var gh2=$('#fdghost');if(gh2){gh2.style.left=(e.clientX+12)+'px';gh2.style.top=(e.clientY+12)+'px'}
+  var under=document.elementFromPoint(e.clientX,e.clientY),z=under&&under.closest&&under.closest('[data-drop]');
+  if(dropEl&&dropEl!==z)dropEl.classList.remove('drop');
+  dropEl=z;if(z)z.classList.add('drop');
+  e.preventDefault();
+});
+function fdEnd(e,cancel){
+  if(fdwD&&e.pointerId===fdwD.pid){fdwD.w.classList.remove('dragging-win');fdwD=null;return}
+  if(!fdG||e.pointerId!==fdG.pid)return;
+  var d=fdG;fdG=null;
+  var gh=$('#fdghost');if(gh)gh.remove();var fw=$('#fdw');if(fw)fw.style.opacity='';
+  if(dropEl){dropEl.classList.remove('drop');dropEl=null}
+  if(!d.moved||cancel)return;
+  ui.suppress=true;setTimeout(function(){ui.suppress=false},50);
+  var under=document.elementFromPoint(e.clientX,e.clientY),z=under&&under.closest&&under.closest('[data-drop]');
+  if(!z||!get(d.id))return;
+  if(z.dataset.drop==='bank'){toBank([d.id]);return}
+  var m=null;
+  if(z.dataset.tl){var r=z.getBoundingClientRect();m=clamp(Math.round(((e.clientY-r.top)/HP*60+T0)/15)*15,T0,T1-15)}
+  moveTask(d.id,z.dataset.drop,m);
+}
+document.addEventListener('pointerup',function(e){fdEnd(e,false)});
+document.addEventListener('pointercancel',function(e){fdEnd(e,true)});
 /* ---------- plan my day: rough tasks in, a schedule out, hardest work in your best hours ---------- */
 var INTENSITY={Theory:3,PYQ:3,Doubts:3,DPP:2,Analysis:2,Revision:1,Notes:1};
 var PL_DURS=[30,45,60,90,120,150,180];
@@ -2530,6 +2590,7 @@ function render(){
   renderSummary();renderCal();
   if(!tv)renderPanel();
   FX.after();
+  if(document.getElementById('fdw'))fdRefresh(false);
 }
 
 /* ---------- toast ---------- */
@@ -3372,11 +3433,14 @@ document.addEventListener('click',function(e){
       if(ui.view==='month'){var day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+dir);d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));ui.sel=iso(d)}
       else ui.sel=addDays(ui.sel,(ui.view==='week'||ui.view==='review'?7:1)*dir);
       ui.menu=ui.confirm=null;render();break}
-    case 'find':openFind();break;
+    case 'find':if($('#fdw'))closeFind();else openFind();break;
+    case 'fd-close':closeFind();break;
+    case 'fd-more':ui.fdmore=!ui.fdmore;fdRefresh(true);break;
+    case 'fd-min':{var fw=$('#fdw');if(fw)fw.classList.toggle('min')}break;
     case 'fd-set':ui.fd[el.dataset.k]=el.dataset.v;fdRefresh(true);break;
     case 'fd-range':ui.fd.from=el.dataset.a;ui.fd.to=el.dataset.b;if(el.dataset.a&&ui.fd.scope==='bank')ui.fd.scope='all';fdRefresh(true);break;
     case 'fd-reset':ui.fd={q:'',scope:'all',kind:'all',type:'all',st:'any',from:'',to:'',sort:'date'};if($('#fd-q'))$('#fd-q').value='';fdRefresh(true);break;
-    case 'fd-goto':ui.sel=el.dataset.date;ui.view='day';ui.menu=ui.confirm=null;closeOv();render();break;
+    case 'fd-goto':ui.sel=el.dataset.date;ui.view='day';ui.menu=ui.confirm=null;render();break;
     case 'fd-place':autoPlace(id);setTimeout(function(){fdRefresh(false)},80);break;
     case 'xc-toggle':ui.xc=!ui.xc;try{localStorage.setItem('jee-planner-xc',ui.xc?'1':'0')}catch(e){}render();break;
     case 'today':ui.sel=TODAY;ui.menu=ui.confirm=null;render();break;
@@ -3559,12 +3623,13 @@ document.addEventListener('input',function(e){
   }
   if(t.dataset&&t.dataset.pl==='title'&&ui.pl){var rw=ui.pl.rows[+t.closest('.pl-row').dataset.i];if(rw)rw.title=t.value;return}
   if(t.id==='bk-q'){ui.bk.q=t.value;renderBankParts(['body']);return}
-  if(t.id==='fd-q'){ui.fd.q=t.value;fdRefresh(false);return}
+  if(t.id==='fd-q'){var hadQ=!!ui.fd.q;ui.fd.q=t.value;fdRefresh(hadQ!==!!t.value);return}
   if(t.dataset&&t.dataset.fd){ui.fd[t.dataset.fd]=t.value;fdRefresh(t.tagName==='SELECT'&&false);return}
   if(t.id==='imp-text'){clearTimeout(impT);impT=setTimeout(renderImportPreview,150)}
 });
 document.addEventListener('keydown',function(e){
   if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target||{}).tagName||'')&&!$('#ov').firstChild&&ui.view!=='review'){e.preventDefault();openFind();return}
+  if(e.key==='Escape'&&$('#fdw')&&!$('#ov').firstChild&&/^(INPUT)$/.test((e.target||{}).tagName||'')&&e.target.id==='fd-q'){closeFind();return}
   if(e.key==='Escape'){if($('#ov').firstChild)closeOv();else if(ui.menu||ui.confirm){ui.menu=ui.confirm=null;renderPanel()}}
 });
 

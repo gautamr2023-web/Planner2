@@ -2612,7 +2612,10 @@ function exLegend(from,n){
   return '<div class="xleg" role="group" aria-label="Exam colours">'+items.map(function(x){return '<span><i class="xdc" style="--xc:var(--x-'+x[0]+')"></i>'+esc(x[1])+'</span>'}).join('')+'</div>';
 }
 var SERIES={tot:{label:'Total',cls:'s-tot'},P:{label:'Physics',cls:'s-P'},C:{label:'Chemistry',cls:'s-C'},M:{label:'Maths',cls:'s-M'}};
-var cloneTest=function(x){var o={k:x.k,max:x.max,subs:x.subs,syl:x.syl||'',res:null};if(x.c)o.c=x.c;return o};
+var cloneTest=function(x){var o={k:x.k,max:x.max,subs:x.subs,syl:x.syl||'',res:null};if(x.c)o.c=x.c;if(x.g)o.g=x.g;return o};
+/* exam group: 'n' = NCERT / school / board exams, otherwise JEE-pattern tests. Untagged tests are guessed from their name. */
+var NRX=/ncert|school|board|cbse|unit ?test|half.?yearly|quarterly|annual|periodic|term ?\d|\bpt[- ]?\d/i;
+function isN(t){var g=t.test&&t.test.g;return g==='n'||(g!=='j'&&!!t.test&&NRX.test(t.title||''))}
 var isTest=function(t){return !!t.test};
 var allTests=function(){return state.tasks.filter(isTest)};
 var byWhen=function(a,b){return a.date<b.date?-1:a.date>b.date?1:a.start-b.start};
@@ -2644,9 +2647,9 @@ function resNote(t){var p=pctOf(t);return p==null?'':' · '+pc(p)}
 function logNote(t){var l=t.done&&t.log;if(!l)return '';return (l.p!=null&&l.p<100?' · '+l.p+'% done':'')+(l.f?' · focus '+l.f+'/5':'')+(l.e&&l.e>t.dur?' · early (planned '+dur(l.e)+')':'')}
 
 /* ---------- tests view ---------- */
-function resultsInScope(all){
+function resultsInScope(all,grp){
   var min=ui.tf.range?addDays(TODAY,-ui.tf.range):'';
-  return allTests().filter(function(t){return t.test.res&&(all||t.test.subs!=='O')&&(ui.tf.kind==='all'||t.test.k===ui.tf.kind)&&t.date>=min}).sort(byWhen);
+  return allTests().filter(function(t){return t.test.res&&(grp==='x'||(grp==='n')===isN(t))&&(all||t.test.subs!=='O')&&(grp==='n'||(ui.tf.kind==='all'||t.test.k===ui.tf.kind))&&t.date>=min}).sort(byWhen);
 }
 function testsStats(res){
   var pcts=res.map(pctOf),o={n:res.length,avg:null,last:null,delta:null,weak:null};
@@ -2685,7 +2688,16 @@ function renderTestsView(){
   var chart1='<section class="card"><header><h3>Marks<small>% of maximum marks</small></h3><div class="lgs" role="group" aria-label="Lines shown">'+legend+'</div></header><div class="plot" id="plot1" tabindex="0"></div></section>';
   var chart2='<section class="card"><header><h3>'+(rk==='pct'?'Percentile':'Rank')+'<small>'+(rk==='pct'?'Higher is better':'Lower is better. Batch sizes differ, so use percentile to compare.')+'</small></h3>'+
     '<div class="seg" role="group" aria-label="Rank chart measure"><button data-act="rankmode" data-m="pct" aria-pressed="'+(rk==='pct')+'">Percentile</button><button data-act="rankmode" data-m="rank" aria-pressed="'+(rk==='rank')+'">Rank</button></div></header><div class="plot" id="plot2" tabindex="0"></div>'+pctNote(res,rk)+'</section>';
-  return stats+filters+chart1+chart2+examTimeHTML(res)+testsTable(res);
+  return stats+filters+chart1+chart2+ncertCard()+examTimeHTML(res)+testsTable(res);
+}
+function ncertCard(){
+  var nres=resultsInScope(false,'n'),pend=allTests().filter(function(t){return isN(t)&&!t.test.res}).length;
+  if(!nres.length&&!pend)return '';
+  var st=testsStats(nres);
+  var legend=['tot','P','C','M'].map(function(k){return '<button class="lg '+SERIES[k].cls+'" data-act="series" data-k="'+k+'" aria-pressed="'+(!!ui.series[k])+'"><i class="key"></i>'+SERIES[k].label+'</button>'}).join('');
+  var sub=nres.length?'<span class="mut">'+nres.length+' exam'+(nres.length===1?'':'s')+' · average '+pc(st.avg)+' · latest '+pc(st.last)+(st.delta!=null?' ('+(st.delta>=0?'▲ ':'▼ ')+pc(Math.abs(st.delta))+')':'')+(st.weak?' · weakest '+SUBS[st.weak.k]:'')+'</span>':'';
+  return '<section class="card" id="ncert"><header><h3>NCERT exams<small>School and board-pattern tests, kept apart from JEE mocks</small></h3><div class="lgs" role="group" aria-label="Lines shown">'+legend+'</div></header>'+
+    (sub?'<p class="hint" style="margin:-4px 0 8px">'+sub+'</p>':'')+'<div class="plot" id="plot3" tabindex="0"></div></section>';
 }
 /* tests that have a rank but cannot be turned into a percentile are left off the percentile chart, so say which ones and why */
 function pctNote(res,rk){
@@ -2704,14 +2716,14 @@ function testsTable(res){
   var all=allTests().filter(kindOk);
   var awaiting=all.filter(function(t){return !t.test.res&&t.date<TODAY}).sort(byWhen);
   var upcoming=all.filter(function(t){return !t.test.res&&t.date>=TODAY}).sort(byWhen);
-  var done=resultsInScope(true).reverse();
+  var done=resultsInScope(true,'x').reverse();
   function sec(title,n,rows){return n?'<tr class="gh"><td colspan="10">'+title+' · '+n+'</td></tr>'+rows:''}
   function row(t){
     var r=t.test.res,dd=dayDiff(TODAY,t.date),p=pctOf(t),pt=r?pctile(t):null;
     var when=r?'':(dd<0?'<small><span class="pill over">Awaiting result</span></small>':'<small>'+(dd===0?'Today':'In '+dd+' day'+(dd>1?'s':''))+'</small>');
     var sc=function(k,l){if(t.test.subs.indexOf(k)<0)return '<td class="n mut e">–</td>';var v=subVal(t,k);return '<td class="n'+(v==null?' e':'')+'" data-l="'+l+'">'+(v==null?'<span class="mut">—</span>':v)+'</td>'};
     return '<tr><td class="dt num">'+dmon(t.date)+when+'</td>'+
-      '<td class="nm"><b>'+(ui.xc?'<i class="xdc" style="--xc:var(--x-'+exKey(t)+')"></i>':'')+esc(t.title)+'</b><small>'+TEST_KINDS[t.test.k].label+' · '+clock(t.start)+' · '+dur(t.dur)+(t.test.syl?' · '+esc(t.test.syl):'')+'</small></td>'+
+      '<td class="nm"><b>'+(ui.xc?'<i class="xdc" style="--xc:var(--x-'+exKey(t)+')"></i>':'')+esc(t.title)+'</b><small>'+(isN(t)?'NCERT · ':'')+TEST_KINDS[t.test.k].label+' · '+clock(t.start)+' · '+dur(t.dur)+(t.test.syl?' · '+esc(t.test.syl):'')+'</small></td>'+
       '<td class="n" data-l="Marks">'+(r?r.tot+'<span class="mut"> / '+t.test.max+'</span>':'<span class="mut">/ '+t.test.max+'</span>')+'</td>'+
       '<td class="n'+(p==null?' e':'')+'" data-l="Score">'+(p==null?'<span class="mut">—</span>':pc(p))+'</td>'+sc('P','Phy')+sc('C','Chem')+sc('M','Maths')+
       '<td class="n'+(r&&r.rank?'':' e')+'" data-l="Rank">'+(r&&r.rank?r.rank+(r.of?'<span class="mut"> / '+r.of+'</span>':''):'<span class="mut">—</span>')+'</td>'+
@@ -2767,6 +2779,8 @@ function drawCharts(){
   var res=resultsInScope(),h1=$('#plot1'),h2=$('#plot2');
   if(h1)drawChart(h1,scoreCfg(res));
   if(h2)drawChart(h2,rankCfg(res,rankMode(res)));
+  var h3=$('#plot3');
+  if(h3){var c3=scoreCfg(resultsInScope(false,'n'));c3.empty='No NCERT exam results yet. Add a result from the table below and the trend will appear here.';drawChart(h3,c3)}
 }
 function drawChart(host,cfg){
   host.textContent='';
@@ -2856,12 +2870,15 @@ function openTestForm(o){
   ui.overlay={kind:'test',id:t?t.id:null};
   var kinds=Object.keys(TEST_KINDS).map(function(x){return '<label class="kopt"><input type="radio" name="tk" value="'+x+'"'+(v.k===x?' checked':'')+'><span class="kb">'+TEST_KINDS[x].label+'</span></label>'}).join('');
   var subs=['P','C','M','O'].map(function(s){return '<label class="kopt k-'+s+'"><input type="checkbox" name="sub" value="'+s+'"'+(v.subs.indexOf(s)>=0?' checked':'')+'><span class="kb"><span class="chip">'+s+'</span>'+SUBS[s]+'</span></label>'}).join('');
+  var curg=tt?(isN(t)?'n':'j'):'j';
+  var grp='<label class="kopt"><input type="radio" name="tg" value="j"'+(curg==='j'?' checked':'')+'><span class="kb">JEE pattern</span></label><label class="kopt"><input type="radio" name="tg" value="n"'+(curg==='n'?' checked':'')+'><span class="kb">NCERT / school / board</span></label>';
   var curc=tt&&tt.c&&XCOLS.some(function(x){return x[0]===tt.c})?tt.c:'';
   var xcols='<label class="kopt xsw"><input type="radio" name="xc" value=""'+(!curc?' checked':'')+'><span class="kb" title="Follows the test type">Auto</span></label>'+XCOLS.map(function(x){return '<label class="kopt xsw"><input type="radio" name="xc" value="'+x[0]+'"'+(curc===x[0]?' checked':'')+' aria-label="'+x[1]+'"><span class="kb" title="'+x[1]+'"><i class="xdc big" style="--xc:var(--x-'+x[0]+')"></i></span></label>'}).join('');
   openOv('<form class="sheet" id="xf" novalidate role="dialog" aria-modal="true" aria-labelledby="xfh" autocomplete="off">'+
     '<h3 id="xfh">'+(t?'Edit test':'New test')+'</h3>'+
     '<label class="f">Name<input id="xf-name" name="name" maxlength="80" placeholder="e.g. Full test 5 (JEE Main pattern)" value="'+esc(v.name)+'"></label>'+
     '<fieldset class="kinds"><legend>Type</legend>'+kinds+'</fieldset>'+
+    '<fieldset class="kinds"><legend>Exam group (decides which graph it appears on)</legend>'+grp+'</fieldset>'+
     '<fieldset class="kinds"><legend>Colour in the calendar</legend>'+xcols+'</fieldset>'+
     '<div class="grid3"><label class="f">Day<input type="date" id="xf-date" name="date" value="'+v.date+'"></label>'+
     '<label class="f">Start<input type="time" id="xf-start" name="start" step="900" value="'+pad(Math.floor(v.start/60))+':'+pad(v.start%60)+'"></label>'+
@@ -2894,7 +2911,7 @@ function addAnalysis(id){
 function saveTest(form){
   var fd=new FormData(form),id=ui.overlay&&ui.overlay.id,k=String(fd.get('tk')||'full'),D=TEST_KINDS[k];
   var picked=fd.getAll('sub'),subs=['P','C','M','O'].filter(function(s){return picked.indexOf(s)>=0}).join('');
-  var date=String(fd.get('date')||''),xcv=String(fd.get('xc')||'');
+  var date=String(fd.get('date')||''),xcv=String(fd.get('xc')||''),tgv=fd.get('tg')==='n'?'n':'j';
   if(!date)return showErr(form,'Pick the day of the test.','#xf-date');
   if(!subs)return showErr(form,'Pick at least one subject.');
   var max=+fd.get('max');
@@ -2906,10 +2923,11 @@ function saveTest(form){
   ui.sel=date;closeOv();
   mutate(function(){
     var t=id&&get(id);
-    if(t){t.title=name;t.type=D.label;t.date=date;t.start=start;t.dur=d;t.sample=false;t.test.k=k;t.test.max=max;t.test.subs=subs;t.test.syl=syl;if(xcv)t.test.c=xcv;else delete t.test.c}
+    if(t){t.title=name;t.type=D.label;t.date=date;t.start=start;t.dur=d;t.sample=false;t.test.k=k;t.test.max=max;t.test.subs=subs;t.test.syl=syl;if(xcv)t.test.c=xcv;else delete t.test.c;t.test.g=tgv}
     else{
       var nt={id:uid(),title:name,kind:'T',type:D.label,date:date,start:start,dur:d,done:false,sample:false,test:{k:k,max:max,subs:subs,syl:syl,res:null}};
       if(xcv)nt.test.c=xcv;
+      nt.test.g=tgv;
       state.tasks.push(nt);
       if(fd.get('ana')==='on')analysisFor(nt);
     }

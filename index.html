@@ -677,6 +677,15 @@ body.has-ex{padding-bottom:230px}
 .blk.k-T.xc .chip{background:var(--on-x);color:var(--xc)}
 .blk.k-T.xc .chk.on{background:var(--on-x);border-color:var(--on-x);color:var(--xc)}
 .blk.k-T.xc .btn,.blk.k-T.xc .mvb{color:var(--on-x);border-color:color-mix(in srgb,var(--on-x) 45%,transparent)}
+/* find tasks */
+.fdh{display:flex;gap:8px;align-items:center}
+.fdh input[type=search]{flex:1;height:40px;border:1px solid var(--line-strong);border-radius:8px;background:var(--surface);padding:0 12px;font-size:15px;min-width:0}
+.fdc{display:flex;flex-direction:column;gap:8px}
+.fdd{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.fdd label{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--ink-2)}
+.fdd select,.fdd input{height:32px;border:1px solid var(--line-strong);border-radius:7px;background:var(--surface);padding:0 8px;font-size:13px;color:var(--ink)}
+.fdr{max-height:min(44vh,420px);overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding-right:2px}
+.fdr .blk.row small .mt{opacity:.9}
 @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
 </style>
 </head>
@@ -769,7 +778,7 @@ var tplStudy=function(k){return TEMPLATES[k].items.reduce(function(a,i){return a
 var LS='jee-planner-v1';
 var state={v:1,updated:0,su:0,del:{},settings:Object.assign({},DEFAULTS),tasks:[]};
 var idx=new Map();
-var ui={rv:'week',ir:30,bf:'all',hideMissed:false,hideReview:false,view:'month',sel:TODAY,menu:null,confirm:null,overlay:null,undo:null,tlKey:null,tf:{kind:'all',range:0},series:{tot:true,P:false,C:false,M:false},rank:'auto'};
+var ui={rv:'week',ir:30,bf:'all',hideMissed:false,hideReview:false,view:'month',sel:TODAY,menu:null,confirm:null,overlay:null,undo:null,tlKey:null,tf:{kind:'all',range:0},series:{tot:true,P:false,C:false,M:false},nseries:{tot:true,P:false,C:false,M:false},rank:'auto'};
 var pack=function(t){return [t.id,t.title,t.kind,t.type,t.date,t.start,t.dur,t.done?1:0,t.sample?1:0,t.test||0,t.from||'',t.log||0,t.u||0,t.pr||0,t.sn||'']};
 var unpack=function(a){return {id:a[0],title:a[1],kind:a[2],type:a[3],date:a[4]||'',start:a[5],dur:a[6],done:!!a[7],sample:!!a[8],test:a[9]&&typeof a[9]==='object'?a[9]:null,from:typeof a[10]==='string'?a[10]:'',log:a[11]&&typeof a[11]==='object'?a[11]:null,u:+a[12]||0,pr:[1,2,3].indexOf(+a[13])>=0?+a[13]:0,sn:typeof a[14]==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(a[14])?a[14]:''}};
 var fixTest=function(t){
@@ -1208,7 +1217,7 @@ function renderControls(){
   else if(ui.view==='tests')h+='<h2 class="th">Tests and results</h2><span class="sp"></span><button class="btn" data-act="import">Import schedule</button><button class="btn pri" data-act="add-test">+ Add test</button>';
   else if(ui.view==='review'&&ui.rv==='insights')h+='<h2 class="th">Review</h2><span class="sp"></span><button class="btn" data-act="free-open">Study now</button><button class="btn pri" data-act="plan-open">Plan my day</button>';
   else h+='<div class="nav"><button class="ib" data-act="prev" aria-label="Previous">\u2039</button><h2>'+periodLabel()+'</h2><button class="ib" data-act="next" aria-label="Next">\u203a</button></div>'+
-    '<button class="btn" data-act="today">Today</button><button class="btn" data-act="xc-toggle" aria-pressed="'+ui.xc+'" title="Colour the days that have a test">Exam colours</button><span class="sp"></span>'+
+    '<button class="btn" data-act="today">Today</button><button class="btn" data-act="find" title="Search the bank and the calendar (press /)">Find</button><button class="btn" data-act="xc-toggle" aria-pressed="'+ui.xc+'" title="Colour the days that have a test">Exam colours</button><span class="sp"></span>'+
     '<button class="btn" data-act="free-open" title="Start a stopwatch without planning anything">Study now</button><button class="btn pri" data-act="plan-open">Plan my day</button><button class="btn" data-act="add" data-date="'+ui.sel+'">+ Add task</button>';
   $('#controls').innerHTML=h;
 }
@@ -1602,6 +1611,71 @@ function bankBulk(m){
   if(!to||to<=TODAY){toast('Pick a day after today.');return}
   ui.bsel={};mutate(function(){list.forEach(function(t){t.sn=to})},'Snoozed '+list.length+' item'+(list.length>1?'s':'')+' until '+shortDate(to));
 }
+/* ---------- find tasks: search the bank and the calendar from the home screen ---------- */
+ui.fd={q:'',scope:'all',kind:'all',type:'all',st:'any',from:'',to:'',sort:'date'};
+function fdMatch(t){
+  var f=ui.fd;
+  if(t.kind==='R')return false;
+  var bk=!t.date;
+  if(f.scope==='bank'&&!bk)return false;
+  if(f.scope==='sched'&&bk)return false;
+  if(f.kind!=='all'&&t.kind!==f.kind)return false;
+  if(f.type!=='all'&&t.type!==f.type)return false;
+  if(f.st==='pending'&&t.done)return false;
+  if(f.st==='done'&&!t.done)return false;
+  if(f.st==='missed'&&!(t.from&&!t.done))return false;
+  if(f.from||f.to){if(bk)return false;if(f.from&&t.date<f.from)return false;if(f.to&&t.date>f.to)return false}
+  var q=String(f.q||'').toLowerCase().trim();
+  if(q){
+    var hay=(t.title+' '+t.type+' '+SUBS[t.kind]+' '+(t.test&&t.test.syl||'')+' '+(t.date?dmon(t.date)+' '+t.date:'bank backlog')).toLowerCase();
+    var ok=q.split(/\s+/).every(function(w){return hay.indexOf(w)>=0});
+    if(!ok)return false;
+  }
+  return true;
+}
+function fdList(){
+  var l=state.tasks.filter(fdMatch),s=ui.fd.sort;
+  l.sort(function(a,b){
+    if(s==='title')return a.title<b.title?-1:a.title>b.title?1:0;
+    var da=a.date||'9999-99',db=b.date||'9999-99';
+    if(da!==db)return s==='new'?(da<db?1:-1):(da<db?-1:1);
+    return (a.start||0)-(b.start||0);
+  });
+  return l;
+}
+function fdCtl(){
+  var f=ui.fd,all=state.tasks.filter(function(t){return t.kind!=='R'}),types=[];
+  all.forEach(function(t){if(types.indexOf(t.type)<0)types.push(t.type)});types.sort();
+  var chip=function(k,v,txt){return '<button type="button" class="fchip" data-act="fd-set" data-k="'+k+'" data-v="'+v+'" aria-pressed="'+(String(f[k])===String(v))+'">'+txt+'</button>'};
+  var sel=function(k,label,opts){return '<label><span>'+label+'</span><select data-fd="'+k+'">'+opts.map(function(o){return '<option value="'+o[0]+'"'+(String(f[k])===String(o[0])?' selected':'')+'>'+esc(o[1])+'</option>'}).join('')+'</select></label>'};
+  var wk=startOfWeek(TODAY);
+  var pre=function(a,b,txt){return '<button type="button" class="fchip" data-act="fd-range" data-a="'+a+'" data-b="'+b+'" aria-pressed="'+(f.from===a&&f.to===b)+'">'+txt+'</button>'};
+  return '<div class="fchips" role="group" aria-label="Where">'+chip('scope','all','Everything')+chip('scope','bank','Bank only')+chip('scope','sched','On the calendar')+'</div>'+
+    '<div class="fchips" role="group" aria-label="Subject">'+chip('kind','all','All subjects')+chip('kind','P','Physics')+chip('kind','C','Chemistry')+chip('kind','M','Maths')+chip('kind','T','Tests')+chip('kind','O','School')+'</div>'+
+    '<div class="fchips" role="group" aria-label="Dates">'+pre('','','Any date')+pre(TODAY,TODAY,'Today')+pre(wk,addDays(wk,6),'This week')+pre(TODAY,addDays(TODAY,7),'Next 7 days')+pre(addDays(TODAY,-7),addDays(TODAY,-1),'Past 7 days')+'</div>'+
+    '<div class="fdd"><label><span>From</span><input type="date" data-fd="from" value="'+f.from+'"></label><label><span>To</span><input type="date" data-fd="to" value="'+f.to+'"></label>'+
+    sel('type','Type',[['all','Any']].concat(types.map(function(x){return [x,x]})))+
+    sel('st','Status',[['any','Any'],['pending','Not done'],['done','Done'],['missed','Carried over']])+
+    sel('sort','Sort',[['date','Date, soonest'],['new','Date, latest'],['title','Name']])+
+    '<button type="button" class="btn sm" data-act="fd-reset">Reset</button></div>';
+}
+function fdRes(){
+  var l=fdList(),n=state.tasks.filter(function(t){return t.kind!=='R'}).length;
+  var h='<p class="hint num" style="margin:0 0 6px">'+l.length+' of '+n+' tasks · '+hh(l.reduce(function(a,t){return a+t.dur},0))+'</p>';
+  if(!l.length)return h+'<p class="empty">Nothing matches. Clear a filter or try fewer words.</p>';
+  return h+'<div class="fdr">'+l.slice(0,80).map(function(t){
+    var bk=!t.date,sz=snoozed(t),when=bk?'In the bank'+(t.from?' · '+ageOf(t)+' days old':'')+(sz?' · snoozed':''):dmon(t.date)+' · '+clock(t.start);
+    return '<div class="blk row k-'+t.kind+(t.done?' done':'')+'"><span class="chip">'+t.kind+'</span><button class="cbody" data-act="edit" data-id="'+t.id+'"><b>'+esc(t.title)+'</b><small class="num"><span class="mt">'+when+'</span> · '+dur(t.dur)+' · '+esc(t.type)+(t.done?' · done':'')+'</small></button>'+
+      '<span class="bbtns bk-btns">'+(bk?'<button class="btn sm" data-act="fd-place" data-id="'+t.id+'">Next free slot</button>':'<button class="btn sm" data-act="fd-goto" data-date="'+t.date+'">Go to day</button>')+'</span></div>';
+  }).join('')+'</div>'+(l.length>80?'<p class="hint">Showing the first 80. Narrow the filters to see the rest.</p>':'');
+}
+function openFind(){
+  openOv('<div class="sheet wide" id="fd" role="dialog" aria-modal="true" aria-labelledby="fdh">'+
+    '<h3 id="fdh">Find tasks</h3><div class="fdh"><input id="fd-q" type="search" maxlength="60" placeholder="Search by name, type, subject or date" aria-label="Search tasks" value="'+esc(ui.fd.q)+'"></div>'+
+    '<div class="fdc" id="fd-ctl">'+fdCtl()+'</div><div id="fd-res">'+fdRes()+'</div>'+
+    '<div class="actions"><span class="sp"></span><button type="button" class="btn" data-act="close-ov">Close</button></div></div>','#fd-q');
+}
+function fdRefresh(c){var r=$('#fd-res');if(!r)return;if(c&&$('#fd-ctl'))$('#fd-ctl').innerHTML=fdCtl();r.innerHTML=fdRes()}
 /* ---------- plan my day: rough tasks in, a schedule out, hardest work in your best hours ---------- */
 var INTENSITY={Theory:3,PYQ:3,Doubts:3,DPP:2,Analysis:2,Revision:1,Notes:1};
 var PL_DURS=[30,45,60,90,120,150,180];
@@ -2694,7 +2768,7 @@ function ncertCard(){
   var nres=resultsInScope(false,'n'),pend=allTests().filter(function(t){return isN(t)&&!t.test.res}).length;
   if(!nres.length&&!pend)return '';
   var st=testsStats(nres);
-  var legend=['tot','P','C','M'].map(function(k){return '<button class="lg '+SERIES[k].cls+'" data-act="series" data-k="'+k+'" aria-pressed="'+(!!ui.series[k])+'"><i class="key"></i>'+SERIES[k].label+'</button>'}).join('');
+  var legend=['tot','P','C','M'].map(function(k){return '<button class="lg '+SERIES[k].cls+'" data-act="series" data-g="n" data-k="'+k+'" aria-pressed="'+(!!ui.nseries[k])+'"><i class="key"></i>'+SERIES[k].label+'</button>'}).join('');
   var sub=nres.length?'<span class="mut">'+nres.length+' exam'+(nres.length===1?'':'s')+' · average '+pc(st.avg)+' · latest '+pc(st.last)+(st.delta!=null?' ('+(st.delta>=0?'▲ ':'▼ ')+pc(Math.abs(st.delta))+')':'')+(st.weak?' · weakest '+SUBS[st.weak.k]:'')+'</span>':'';
   return '<section class="card" id="ncert"><header><h3>NCERT exams<small>School and board-pattern tests, kept apart from JEE mocks</small></h3><div class="lgs" role="group" aria-label="Lines shown">'+legend+'</div></header>'+
     (sub?'<p class="hint" style="margin:-4px 0 8px">'+sub+'</p>':'')+'<div class="plot" id="plot3" tabindex="0"></div></section>';
@@ -2737,8 +2811,9 @@ function testsTable(res){
 }
 
 /* chart data */
-function scoreCfg(res){
-  var keys=['tot','P','C','M'].filter(function(k){return ui.series[k]});
+function scoreCfg(res,ser){
+  ser=ser||ui.series;
+  var keys=['tot','P','C','M'].filter(function(k){return ser[k]});
   var pts=res.map(function(t){
     var v={tot:pctOf(t),P:subPct(t,'P'),C:subPct(t,'C'),M:subPct(t,'M')},rows=[];
     keys.forEach(function(k){if(v[k]!=null)rows.push({cls:SERIES[k].cls,label:SERIES[k].label,text:pc(v[k])+(k==='tot'?'  ('+t.test.res.tot+'/'+t.test.max+')':'')})});
@@ -2780,7 +2855,7 @@ function drawCharts(){
   if(h1)drawChart(h1,scoreCfg(res));
   if(h2)drawChart(h2,rankCfg(res,rankMode(res)));
   var h3=$('#plot3');
-  if(h3){var c3=scoreCfg(resultsInScope(false,'n'));c3.empty='No NCERT exam results yet. Add a result from the table below and the trend will appear here.';drawChart(h3,c3)}
+  if(h3){var c3=scoreCfg(resultsInScope(false,'n'),ui.nseries);c3.empty='No NCERT exam results yet. Add a result from the table below and the trend will appear here.';drawChart(h3,c3)}
 }
 function drawChart(host,cfg){
   host.textContent='';
@@ -3297,6 +3372,12 @@ document.addEventListener('click',function(e){
       if(ui.view==='month'){var day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+dir);d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));ui.sel=iso(d)}
       else ui.sel=addDays(ui.sel,(ui.view==='week'||ui.view==='review'?7:1)*dir);
       ui.menu=ui.confirm=null;render();break}
+    case 'find':openFind();break;
+    case 'fd-set':ui.fd[el.dataset.k]=el.dataset.v;fdRefresh(true);break;
+    case 'fd-range':ui.fd.from=el.dataset.a;ui.fd.to=el.dataset.b;if(el.dataset.a&&ui.fd.scope==='bank')ui.fd.scope='all';fdRefresh(true);break;
+    case 'fd-reset':ui.fd={q:'',scope:'all',kind:'all',type:'all',st:'any',from:'',to:'',sort:'date'};if($('#fd-q'))$('#fd-q').value='';fdRefresh(true);break;
+    case 'fd-goto':ui.sel=el.dataset.date;ui.view='day';ui.menu=ui.confirm=null;closeOv();render();break;
+    case 'fd-place':autoPlace(id);setTimeout(function(){fdRefresh(false)},80);break;
     case 'xc-toggle':ui.xc=!ui.xc;try{localStorage.setItem('jee-planner-xc',ui.xc?'1':'0')}catch(e){}render();break;
     case 'today':ui.sel=TODAY;ui.menu=ui.confirm=null;render();break;
     case 'pick':ui.sel=el.dataset.date;ui.menu=ui.confirm=null;render();break;
@@ -3390,7 +3471,7 @@ document.addEventListener('click',function(e){
     case 'del-result':{var rt=get(ui.overlay&&ui.overlay.id);if(rt){var rid2=rt.id;closeOv();mutate(function(){var x=get(rid2);if(x&&x.test)x.test.res=null},'Result removed')}break}
     case 'tkind':ui.tf.kind=el.dataset.v;render();break;
     case 'trange':ui.tf.range=+el.dataset.v;render();break;
-    case 'series':{var sk=el.dataset.k;ui.series[sk]=!ui.series[sk];if(!ui.series.tot&&!ui.series.P&&!ui.series.C&&!ui.series.M)ui.series.tot=true;render();break}
+    case 'series':{var sk=el.dataset.k,SS=el.dataset.g==='n'?ui.nseries:ui.series;SS[sk]=!SS[sk];if(!SS.tot&&!SS.P&&!SS.C&&!SS.M)SS.tot=true;render();break}
     case 'rankmode':ui.rank=el.dataset.m;render();break;
     case 'sample-tests':mutate(function(){sampleTests().forEach(function(t){state.tasks.push(t)})},'Sample tests added. Remove them any time with Clear samples.');break;
     case 'imp-copy':{var txt=el.dataset.w==='json'?IMP_EXAMPLE_JSON:IMP_EXAMPLE_CSV,fail=function(){toast('Copy is blocked here. Select the example text and copy it.')};try{navigator.clipboard.writeText(txt).then(function(){toast('Example copied')},fail)}catch(x){fail()}break}
@@ -3478,9 +3559,12 @@ document.addEventListener('input',function(e){
   }
   if(t.dataset&&t.dataset.pl==='title'&&ui.pl){var rw=ui.pl.rows[+t.closest('.pl-row').dataset.i];if(rw)rw.title=t.value;return}
   if(t.id==='bk-q'){ui.bk.q=t.value;renderBankParts(['body']);return}
+  if(t.id==='fd-q'){ui.fd.q=t.value;fdRefresh(false);return}
+  if(t.dataset&&t.dataset.fd){ui.fd[t.dataset.fd]=t.value;fdRefresh(t.tagName==='SELECT'&&false);return}
   if(t.id==='imp-text'){clearTimeout(impT);impT=setTimeout(renderImportPreview,150)}
 });
 document.addEventListener('keydown',function(e){
+  if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/^(INPUT|TEXTAREA|SELECT)$/.test((e.target||{}).tagName||'')&&!$('#ov').firstChild&&ui.view!=='review'){e.preventDefault();openFind();return}
   if(e.key==='Escape'){if($('#ov').firstChild)closeOv();else if(ui.menu||ui.confirm){ui.menu=ui.confirm=null;renderPanel()}}
 });
 

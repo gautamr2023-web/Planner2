@@ -1046,6 +1046,7 @@ function openAuth(){
   if(sbUser){
     openOv('<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="afh"><h3 id="afh">Your account</h3>'+
       '<p style="margin:0">Signed in as <b>'+esc(sbUser.email||'')+'</b>. '+esc(SAVE_TXT[saveState])+'.</p>'+
+      '<form id="pwf" style="display:flex;flex-direction:column;gap:8px;margin:6px 0"><label class="f">Set or change your password<input type="password" name="pw" autocomplete="new-password" minlength="6" placeholder="At least 6 characters"><small>Needed to sign in to the Planner Phone Time app. The website can keep using the email link.</small></label><p class="err" id="pw-msg" role="status" hidden></p><div class="actions"><button type="submit" class="btn">Save password</button></div></form>'+
       '<div class="actions"><button type="button" class="btn" data-act="sync-now">Sync now</button><span class="sp"></span><button type="button" class="btn" data-act="close-ov">Close</button><button type="button" class="btn danger" data-act="sign-out">Sign out</button></div>'+
       '<small style="color:var(--ink-3)">Signing out also clears the copy stored on this device. Your plan stays in your account.</small></div>');
     return;
@@ -3653,6 +3654,9 @@ document.addEventListener('submit',function(e){
   else if(e.target.id==='xf')saveTest(e.target);
   else if(e.target.id==='rf')saveResult(e.target);
   else if(e.target.id==='imf')applyImport();
+  else if(e.target.id==='pwf'){var pw=e.target.pw.value,pm=$('#pw-msg');if(pw.length<6){pm.hidden=false;pm.style.color='';pm.textContent='Use at least 6 characters.';return}
+    pm.hidden=false;pm.style.color='';pm.textContent='Saving...';
+    sb.auth.updateUser({password:pw}).then(function(r){if(r.error){pm.textContent=r.error.message}else{pm.style.color='var(--ok)';pm.textContent='Password saved. Use it in the phone app.';e.target.pw.value=''}},function(){pm.textContent='Could not save. Check your connection.'})}
   else if(e.target.id==='af')authDo('signin');
   else if(e.target.id==='lf')saveLog(e.target);
   else if(e.target.id==='ff')saveFree(e.target);

@@ -28,3 +28,19 @@ begin
     alter publication supabase_realtime add table public.planner_state;
   end if;
 end $$;
+
+-- Phone app usage (written by the Planner Phone Time Android app, read by the website)
+create table if not exists public.phone_usage (
+  user_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
+  day date not null,
+  pkg text not null,
+  label text not null default '',
+  seconds integer not null default 0 check (seconds >= 0 and seconds <= 86400),
+  updated_at timestamptz not null default now(),
+  primary key (user_id, day, pkg)
+);
+alter table public.phone_usage enable row level security;
+create policy "phone select own" on public.phone_usage for select to authenticated using ((select auth.uid()) = user_id);
+create policy "phone insert own" on public.phone_usage for insert to authenticated with check ((select auth.uid()) = user_id);
+create policy "phone update own" on public.phone_usage for update to authenticated using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
+create policy "phone delete own" on public.phone_usage for delete to authenticated using ((select auth.uid()) = user_id);

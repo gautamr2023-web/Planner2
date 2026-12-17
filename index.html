@@ -1756,14 +1756,18 @@ function scrDay(d){
   var x=SCR.days[d]||{},sites=x.sites||{},web=0,k,list=[];
   for(k in sites){web+=sites[k];if(sites[k]>=30)list.push([k,Math.round(sites[k]/60)])}
   list.sort(function(a,b){return b[1]-a[1]});
-  var wm=Math.round(web/60);
-  return {web:wm,ph:+x.ph||0,list:list,tot:wm+(+x.ph||0)};
+  var wm=Math.round(web/60),apps=x.apps||{},pa=0;
+  for(k in apps){pa+=apps[k];if(apps[k]>=30)list.push([k,Math.round(apps[k]/60)])}
+  list.sort(function(a,b){return b[1]-a[1]});
+  pa=Math.round(pa/60);
+  var man=+x.ph||0;
+  return {web:wm,pa:pa,hasApps:!!x.apps&&pa>0,ph:man,list:list,tot:wm+(pa||man)};
 }
 function scrAny(){for(var d in SCR.days){var x=scrDay(d);if(x.tot)return true}return false}
 function scrLive(){return SCR.seen&&Date.now()-SCR.seen<180000}
 function scrSumHTML(d){
   var x=scrDay(d),done=dayStats(d).done;
-  var rows=x.list.length||x.ph?'<div class="row2 num">'+x.list.slice(0,5).map(function(r){return '<span>'+esc(r[0])+' <b>'+r[1]+' min</b></span>'}).join('')+(x.ph?'<span>Phone <b>'+x.ph+' min</b></span>':'')+'</div>':'';
+  var rows=x.list.length||x.ph?'<div class="row2 num">'+x.list.slice(0,5).map(function(r){return '<span>'+esc(r[0])+' <b>'+r[1]+' min</b></span>'}).join('')+(x.ph&&!x.hasApps?'<span>Phone (typed) <b>'+x.ph+' min</b></span>':'')+'</div>':'';
   var bar='',sum='';
   if(done||x.tot){
     var t=done+x.tot;
@@ -1773,8 +1777,8 @@ function scrSumHTML(d){
   return rows+bar+sum;
 }
 function scrSecHTML(d){
-  var x=scrDay(d),note=(!scrAny()&&!SCR.seen)?'<p class="hint" style="margin:0">Install the YouTube Focus extension (version 3) and open this planner in the same browser to bring site time in. Phone minutes you type here.</p>':(d===TODAY?'<p class="hint" style="margin:0">'+(scrLive()?'Focus extension connected.':'Waiting for the extension. Open this page in the browser that has it.')+'</p>':'');
-  return '<div class="ps scs"><h4>Screen time</h4><div id="scr-sum" class="scs">'+scrSumHTML(d)+'</div><label>Phone minutes<input type="number" id="scr-ph" inputmode="numeric" min="0" max="1440" step="5" value="'+(x.ph||'')+'" data-d="'+d+'" placeholder="0"></label>'+note+'</div>';
+  var x=scrDay(d),note=(!scrAny()&&!SCR.seen)?'<p class="hint" style="margin:0">Install the YouTube Focus extension (version 3) to bring site time in, and the Planner Phone Time app for phone apps. Or type phone minutes here.</p>':(d===TODAY?'<p class="hint" style="margin:0">'+(scrLive()?'Focus extension connected.':'Waiting for the extension. Open this page in the browser that has it.')+'</p>':'');
+  return '<div class="ps scs"><h4>Screen time</h4><div id="scr-sum" class="scs">'+scrSumHTML(d)+'</div>'+(x.hasApps?'<p class="hint" style="margin:0">Phone time comes from the Planner Phone Time app.</p>':'<label>Phone minutes<input type="number" id="scr-ph" inputmode="numeric" min="0" max="1440" step="5" value="'+(x.ph||'')+'" data-d="'+d+'" placeholder="0"></label>')+note+'</div>';
 }
 var scrT=0,scrLast='';
 window.addEventListener('message',function(e){
@@ -1788,8 +1792,27 @@ window.addEventListener('message',function(e){
     if(JSON.stringify(x.sites||{})!==sig){x.sites=clean;changed=true}
   }
   SCR.seen=Date.now();scrSave();
-  if(changed){clearTimeout(scrT);scrT=setTimeout(function(){var a=document.activeElement;if($('#ov')&&$('#ov').firstChild)return;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;render()},1200)}
+  if(changed)scrSoon();
 });
+function scrSoon(){clearTimeout(scrT);scrT=setTimeout(function(){var a=document.activeElement;if($('#ov')&&$('#ov').firstChild)return;if(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))return;render()},1200)}
+/* phone apps: the Android app writes rows to Supabase; the signed-in website reads them back */
+var scrPulling=0;
+function scrPull(force){
+  if(typeof sb==='undefined'||!sb||typeof sbUser==='undefined'||!sbUser)return;
+  if(scrPulling||(!force&&Date.now()-(SCR.pulled||0)<90000))return;
+  scrPulling=1;
+  sb.from('phone_usage').select('day,label,seconds').gte('day',addDays(TODAY,-120)).then(function(r){
+    scrPulling=0;if(!r||r.error||!r.data)return;
+    var by={},changed=false,d;
+    r.data.forEach(function(x){var o=by[x.day]||(by[x.day]={}),k=String(x.label||'app').slice(0,40);o[k]=(o[k]||0)+(+x.seconds||0)});
+    for(d in SCR.days)if(SCR.days[d].apps&&!by[d]){delete SCR.days[d].apps;changed=true}
+    for(d in by){var o2=SCR.days[d]||(SCR.days[d]={});if(JSON.stringify(o2.apps||{})!==JSON.stringify(by[d])){o2.apps=by[d];changed=true}}
+    SCR.pulled=Date.now();scrSave();if(changed)scrSoon();
+  },function(){scrPulling=0});
+}
+setTimeout(function(){scrPull(true)},3000);
+setInterval(function(){scrPull(false)},60000);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')scrPull(false)});
 try{window.postMessage({type:'jee-planner-hello'},'*')}catch(e){}
 function scrCard(D){
   var days=D.days,mx=60,any=0,i,x;

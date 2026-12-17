@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="a11y_desc">Notices when an app you limited is opened, and covers it once your daily time is used up. It does not read what is on screen.</string>
+</resources>

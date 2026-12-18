@@ -1835,6 +1835,119 @@ function scrCard(D){
     '<div class="xscs thin">'+cols+'</div><div class="xdax"><span>'+dmon(days[0].d)+'</span><span>'+dmon(days[days.length-1].d)+'</span></div>'+
     '<div class="xlg"><span><i style="background:var(--ink)"></i>Studied</span><span><i style="background:var(--over)"></i>Distractions</span><span class="mut">'+fmtH(tot/Math.max(1,days.length))+' a day on average</span></div>'+note);
 }
+/* ---------- distractions: analysis of site and phone time against study ---------- */
+var WDN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+function dsItems(d){var x=SCR.days[d]||{},o={},k;for(k in x.sites||{})o['l:'+k]={n:k,dev:'l',s:x.sites[k]};for(k in x.apps||{})o['p:'+k]={n:k,dev:'p',s:x.apps[k]};return o}
+function dsSpan(from,n){var days=[],i;for(i=0;i<n;i++){var d=addDays(from,i),sc=scrDay(d);days.push({d:d,web:sc.web,ph:sc.hasApps?sc.pa:sc.ph,tot:sc.tot,it:dsItems(d)})}return days}
+function dsFirst(){var f=null,d;for(d in SCR.days)if(!f||d<f)f=d;return f}
+function dsAvg(l){return l.length?l.reduce(function(a,x){return a+x.tot},0)/l.length:0}
+function dsTrend(cur,prev,good){
+  if(!prev||prev<=0||cur==null)return '';
+  var r=(cur-prev)/prev;if(Math.abs(r)<.05)return '<span class="xis mut">about the same as before</span>';
+  var down=r<0;return '<span class="xis '+((down===!!good)?'pos':'neg')+'">'+(down?'\u25bc ':'\u25b2 ')+Math.round(Math.abs(r)*100)+'% vs previous period</span>';
+}
+function dsNotes(c){
+  var n=[],tr=c.tr,bud=c.bud;
+  if(tr.length<3){n.push({t:'info',h:'Not much data yet',p:'Distraction analysis needs a few days of screen time. Keep the Focus extension on and the phone app syncing, and this page fills in.'});return n}
+  if(c.ptr.length>=3&&c.pavg>0){var r=(c.avg-c.pavg)/c.pavg;
+    if(r<=-.2)n.push({t:'good',h:'Distraction is falling',p:'You average '+fmtH(c.avg)+' a day, '+Math.round(-r*100)+'% less than the period before. Keep whatever you changed.'});
+    else if(r>=.2)n.push({t:'warn',h:'Distraction is rising',p:'You average '+fmtH(c.avg)+' a day, '+Math.round(r*100)+'% more than the period before. Tighten a limit or use a Focus lock for the hours you study.'})}
+  if(c.items.length){var t=c.items[0],sh=Math.round(t.s/c.total*100);
+    if(sh>=40)n.push({t:sh>=60?'warn':'info',h:esc(t.n)+' is '+sh+'% of it',p:'One thing drives most of your distraction. A daily limit on just this ('+(t.dev==='p'?'phone':'laptop')+') changes more than anything else would.'})}
+  var ps=c.phoneSec/Math.max(1,c.total);
+  if(c.total>0&&c.phoneSec>0&&c.lapSec>0){if(ps>=.6)n.push({t:'info',h:'Mostly your phone',p:Math.round(ps*100)+'% of your distraction time is on the phone. Put it in another room or use a Focus lock during study blocks.'});else if(ps<=.4)n.push({t:'info',h:'Mostly your laptop',p:Math.round((1-ps)*100)+'% of your distraction time is on the laptop. The Focus extension lock is the strongest tool for this.'})}
+  if(c.worst&&c.worst.n>=2&&c.worst.avg>=c.avg*1.3&&c.worst.avg>=20)n.push({t:'warn',h:c.worst.name+' is your weak day',p:'You average '+fmtH(c.worst.avg)+' on '+c.worst.name+'s, '+Math.round((c.worst.avg/Math.max(1,c.avg)-1)*100)+'% above your usual. Plan lighter, more active tasks or a Focus lock for that day.'});
+  var inb=tr.filter(function(x){return x.tot<=bud}).length;
+  if(c.streak>=3)n.push({t:'good',h:c.streak+' days within budget in a row',p:'You have kept distractions under '+fmtH(bud)+' for '+c.streak+' days. Protect the streak.'});
+  else if(inb===0)n.push({t:'warn',h:'Never under the budget yet',p:'Every tracked day went past '+fmtH(bud)+'. Try a looser budget first (above), then tighten it as it gets easy.'});
+  if(c.lo.length>=3&&c.hi.length>=3){
+    var sl=mean(c.lo.map(function(x){return x.study})),sh2=mean(c.hi.map(function(x){return x.study}));
+    if(sl>=sh2*1.15&&sl-sh2>=30)n.push({t:'good',h:'Low-distraction days are your best study days',p:'Within budget you study '+fmtH(sl)+' a day. Over budget: '+fmtH(sh2)+'. The extra hours come from days you stayed off the sites and apps.'});
+    var fl=c.lo.reduce(function(a,x){return a.concat(x.fs)},[]),fh=c.hi.reduce(function(a,x){return a.concat(x.fs)},[]);
+    if(fl.length>=3&&fh.length>=3&&mean(fl)-mean(fh)>=.3)n.push({t:'info',h:'Focus is better on clean days',p:'Average focus rating is '+fmtF(mean(fl))+' within budget against '+fmtF(mean(fh))+' over budget.'})}
+  if(c.testNote)n.push({t:'info',h:'Before tests',p:c.testNote});
+  return n;
+}
+function distractHTML(){
+  var D=insData(ui.ir),bud=SCR.bud||60,i,h='<div class="rv ins">'+rvTabs();
+  var rg='<div class="seg sm" role="group" aria-label="Period">'+INS_R.map(function(r){return '<button data-act="ins-range" data-n="'+r[0]+'" aria-pressed="'+(ui.ir===r[0])+'">'+r[1]+'</button>'}).join('')+'</div>';
+  h+='<div class="xinsh"><h2>Distractions \u00b7 '+(ui.ir?'last '+D.n+' days':'all time')+'</h2>'+rg+'</div>';
+  var first=dsFirst();
+  if(!first)return h+icard('No screen time yet','sites from the Focus extension, apps from Planner Phone Time',iempty('Install the YouTube Focus extension (version 3) and open this planner in the same browser, and tick your distraction apps in Planner Phone Time. A few days later this page shows where your time goes, what it costs you, and what to change.'));
+  var cur=dsSpan(D.start,D.n),prev=dsSpan(addDays(D.start,-D.n),D.n);
+  cur.forEach(function(x,j){x.tr=x.d>=first;x.study=D.days[j].tot;x.fs=D.days[j].fs});
+  prev.forEach(function(x){x.tr=x.d>=first});
+  var tr=cur.filter(function(x){return x.tr}),ptr=prev.filter(function(x){return x.tr});
+  var avg=dsAvg(tr),pavg=dsAvg(ptr),totMin=tr.reduce(function(a,x){return a+x.tot},0),studyMin=tr.reduce(function(a,x){return a+x.study},0);
+  /* items */
+  var agg={},pagg={};
+  tr.forEach(function(x){for(var k in x.it){var o=agg[k]||(agg[k]={n:x.it[k].n,dev:x.it[k].dev,s:0});o.s+=x.it[k].s}});
+  ptr.forEach(function(x){for(var k in x.it){pagg[k]=(pagg[k]||0)+x.it[k].s}});
+  var items=Object.keys(agg).map(function(k){var o=agg[k];o.p=pagg[k]||0;o.k=k;return o}).filter(function(o){return o.s>=60}).sort(function(a,b){return b.s-a.s});
+  var total=items.reduce(function(a,o){return a+o.s},0),phoneSec=items.filter(function(o){return o.dev==='p'}).reduce(function(a,o){return a+o.s},0),lapSec=total-phoneSec;
+  /* weekday */
+  var wd=[0,1,2,3,4,5,6].map(function(g){var l=tr.filter(function(x){return parse(x.d).getDay()===g});return {g:g,name:WDN[g],n:l.length,avg:dsAvg(l)}});
+  var wk=wd.filter(function(w){return w.n>=1}).sort(function(a,b){return b.avg-a.avg})[0];
+  /* groups */
+  var lo=tr.filter(function(x){return x.tot<=bud}),hi=tr.filter(function(x){return x.tot>bud});
+  var streak=0;for(i=cur.length-1;i>=0&&cur[i].tr&&cur[i].tot<=bud;i--)streak++;
+  /* tests */
+  var tl=[];allTests().forEach(function(t){
+    var r=t.test.res;if(!r||r.tot==null||!t.test.max||t.date>TODAY)return;
+    var pr=[1,2,3].map(function(k){return scrDay(addDays(t.date,-k))}).filter(function(x,j){return addDays(t.date,-(j+1))>=first});
+    if(pr.length<2)return;
+    tl.push({t:t,pct:r.tot/t.test.max*100,pre:mean(pr.map(function(x){return x.tot}))});
+  });
+  tl.sort(function(a,b){return a.t.date<b.t.date?1:-1});
+  var testNote='';
+  if(tl.length>=4){var sorted=tl.slice().sort(function(a,b){return a.pre-b.pre}),m=Math.floor(sorted.length/2),a1=mean(sorted.slice(0,m).map(function(x){return x.pct})),a2=mean(sorted.slice(sorted.length-m).map(function(x){return x.pct}));
+    if(Math.abs(a1-a2)>=5)testNote=a1>a2?'Before tests with less distraction you scored '+Math.round(a1)+'% on average, against '+Math.round(a2)+'% when the days before were heavier.':'Your scores did not drop after heavy-distraction days so far ('+Math.round(a2)+'% against '+Math.round(a1)+'%). Keep watching it as more tests come in.'}
+  var C={tr:tr,ptr:ptr,avg:avg,pavg:pavg,bud:bud,items:items,total:total,phoneSec:phoneSec,lapSec:lapSec,worst:wk?{name:wk.name,avg:wk.avg,n:wk.n}:null,streak:streak,lo:lo,hi:hi,testNote:testNote};
+  /* budget chips */
+  h+='<div class="fchips" role="group" aria-label="Daily distraction budget"><span class="mut" style="align-self:center;font-size:12px;margin-right:4px">Daily budget</span>'+[30,45,60,90,120].map(function(v){return '<button class="fchip" data-act="ds-bud" data-v="'+v+'" aria-pressed="'+(bud===v)+'">'+(v<60?v+' min':v/60+' h')+'</button>'}).join('')+'</div>';
+  /* tiles */
+  var inb=lo.length,perH=studyMin>=30?Math.round(totMin/(studyMin/60)):null;
+  h+='<div class="xitl">'+
+    '<div class="card xit"><span class="xil">Distraction a day</span><b class="num">'+fmtH(avg)+'</b>'+dsTrend(avg,pavg,true)+'<span class="xis mut">'+tr.length+' tracked day'+(tr.length===1?'':'s')+'</span></div>'+
+    '<div class="card xit"><span class="xil">Days within '+fmtH(bud)+'</span><b class="num">'+inb+'<small> / '+tr.length+'</small></b><span class="xis '+(streak>=3?'pos':'mut')+'">Streak '+streak+' day'+(streak===1?'':'s')+'</span></div>'+
+    '<div class="card xit"><span class="xil">Per hour studied</span><b class="num">'+(perH!=null?perH+'<small> min</small>':'\u2013')+'</b><span class="xis mut">'+(perH!=null?'of distraction for every study hour':'needs study time logged')+'</span></div>'+
+    '<div class="card xit"><span class="xil">Time lost</span><b class="num">'+fmtH(totMin)+'</b><span class="xis mut">'+(totMin>=60?'\u2248 '+(totMin/180).toFixed(1)+' full mock tests of 3 h':'in this period')+'</span></div></div>';
+  /* coach */
+  var notes=dsNotes(C);
+  h+=icard('What to change','plain-language findings',notes.length?'<ul class="xnts">'+notes.map(function(x){return '<li class="xnt '+x.t+'"><b>'+x.h+'</b><span>'+esc(x.p)+'</span></li>'}).join('')+'</ul>':iempty('Nothing stands out yet.'));
+  /* daily */
+  var mx=Math.max(bud*1.3,Math.max.apply(null,cur.map(function(x){return x.tot})),30);
+  var cols=cur.map(function(x,j){
+    var tip=shortDate(x.d)+(x.tr?'\nLaptop '+fmtH(x.web)+'\nPhone '+fmtH(x.ph)+'\nStudied '+fmtH(x.study):'\nNo screen-time data');
+    var segs=x.tr?'<i style="height:'+(x.web/mx*100).toFixed(2)+'%;background:var(--s-p)"></i><i style="height:'+(x.ph/mx*100).toFixed(2)+'%;background:var(--s-c)"></i>':'<i style="height:3%;background:repeating-linear-gradient(45deg,var(--line-strong) 0 3px,transparent 3px 6px)"></i>';
+    return '<div class="xdd'+(x.d===TODAY?' today':'')+(x.tr&&x.tot<=bud?' hit':'')+'" data-tip="'+esc(tip)+'" style="--i:'+Math.min(j,40)+'">'+segs+'</div>';
+  }).join('');
+  var ticks=[0,Math.floor((cur.length-1)/2),cur.length-1].filter(function(v,j,a){return a.indexOf(v)===j}).map(function(j){return '<span>'+dmon(cur[j].d)+'</span>'}).join('');
+  h+=icard('Distraction by day','laptop and phone, dashed line is your budget','<div class="xdly'+(D.n>45?' thin':'')+'"><div class="xdds">'+cols+'<span class="xtgl" style="bottom:'+(bud/mx*100).toFixed(2)+'%"><em>'+fmtH(bud)+' budget</em></span></div><div class="xdax">'+ticks+'</div></div><div class="xlg"><span><i style="background:var(--s-p)"></i>Laptop</span><span><i style="background:var(--s-c)"></i>Phone</span><span class="mut">Bars in full colour are within budget</span></div>');
+  /* offenders */
+  if(items.length){
+    var imx=items[0].s;
+    h+=icard('Where it goes','top sites and apps in this period','<div class="xhb">'+items.slice(0,8).map(function(o,j){
+      var tr2='';if(o.p>0){var r=(o.s-o.p)/o.p;if(Math.abs(r)>=.1)tr2=' <span class="'+(r>0?'dn2':'up')+'">'+(r>0?'\u25b2':'\u25bc')+Math.round(Math.abs(r)*100)+'%</span>'}
+      var perDay=Math.round(o.s/60/Math.max(1,tr.length));
+      return '<div class="xhr" data-tip="'+esc(o.n+'\n'+fmtH(o.s/60)+' in total\n'+perDay+' min a day on average')+'"><span class="xhl"><i class="xdot" style="background:'+(o.dev==='p'?'var(--s-c)':'var(--s-p)')+'"></i>'+esc(o.n)+'</span><span class="xht"><i style="--w:'+(o.s/imx*100).toFixed(1)+'%;--c:'+(o.dev==='p'?'var(--s-c)':'var(--s-p)')+';--i:'+j+'"></i></span><span class="xhv"><b>'+fmtH(o.s/60)+'</b> \u00b7 '+Math.round(o.s/total*100)+'%'+tr2+'</span></div>';
+    }).join('')+'</div><p class="xca">Arrows compare with the previous period of the same length.</p>');
+  }
+  /* weekday */
+  var wmx=Math.max.apply(null,wd.map(function(w){return w.avg}).concat([10]));
+  h+=icard('Which days are worst','average distraction by weekday','<div class="xcc">'+[1,2,3,4,5,6,0].map(function(g,j){var w=wd[g],worst=wk&&w.g===wk.g&&w.n>=2&&w.avg>0;
+    return '<div class="xcc-c'+(w.n?'':' none')+'" style="--i:'+j+'" data-tip="'+esc(w.name+'\n'+(w.n?fmtH(w.avg)+' on average over '+w.n+' day'+(w.n===1?'':'s'):'no data'))+'">'+(worst?'<em class="xtag" style="background:var(--over)">Worst</em>':'')+'<span class="xcv">'+(w.n?fmtH(w.avg):'')+'</span><div class="xbw"><i style="--h:'+(w.avg/wmx*100).toFixed(1)+'%;--c:'+(worst?'var(--over)':'var(--ink-3)')+'"></i></div><span class="xcl">'+w.name+'</span></div>'}).join('')+'</div>');
+  /* low vs high */
+  if(lo.length&&hi.length){
+    var fx=function(l){var a=l.reduce(function(m,x){return m.concat(x.fs)},[]);return a.length?fmtF(mean(a))+' / 5':'no ratings'};
+    h+=icard('Clean days against heavy days','what changes when you stay under '+fmtH(bud),'<div class="xig"><div class="card xit"><span class="xil">Within budget \u00b7 '+lo.length+' day'+(lo.length===1?'':'s')+'</span><b class="num">'+fmtH(mean(lo.map(function(x){return x.study})))+'</b><span class="xis pos">studied a day</span><span class="xis mut">focus '+fx(lo)+'</span></div><div class="card xit"><span class="xil">Over budget \u00b7 '+hi.length+' day'+(hi.length===1?'':'s')+'</span><b class="num">'+fmtH(mean(hi.map(function(x){return x.study})))+'</b><span class="xis neg">studied a day</span><span class="xis mut">focus '+fx(hi)+'</span></div></div>');
+  }
+  /* tests */
+  if(tl.length){
+    h+=icard('Before your tests','score against distraction in the 3 days before','<div>'+tl.slice(0,8).map(function(x){return '<div class="rvt"><span><b>'+esc(x.t.title)+'</b><small>'+shortDate(x.t.date)+' \u00b7 '+fmtH(x.pre)+' a day of distraction before</small></span><b class="num">'+Math.round(x.pct)+'%</b></div>'}).join('')+'</div>'+(testNote?'<p class="xca"><b>'+esc(testNote)+'</b></p>':''));
+  }
+  return h+'</div>';
+}
 /* ---------- plan my day: rough tasks in, a schedule out, hardest work in your best hours ---------- */
 var INTENSITY={Theory:3,PYQ:3,Doubts:3,DPP:2,Analysis:2,Revision:1,Notes:1};
 var PL_DURS=[30,45,60,90,120,150,180];
@@ -2210,7 +2323,7 @@ function insNotes(D){
 
 /* the page */
 function rvTabs(){
-  return '<div class="rvtabs" role="group" aria-label="Review"><button data-act="rv-tab" data-v="week" aria-pressed="'+(ui.rv!=='insights')+'">This week</button><button data-act="rv-tab" data-v="insights" aria-pressed="'+(ui.rv==='insights')+'">Insights</button></div>';
+  return '<div class="rvtabs" role="group" aria-label="Review"><button data-act="rv-tab" data-v="week" aria-pressed="'+(ui.rv!=='insights'&&ui.rv!=='distract')+'">This week</button><button data-act="rv-tab" data-v="insights" aria-pressed="'+(ui.rv==='insights')+'">Insights</button><button data-act="rv-tab" data-v="distract" aria-pressed="'+(ui.rv==='distract')+'">Distractions</button></div>';
 }
 function dailyHTML(D){
   var n=D.n,mx=Math.max(D.tg*1.12,Math.max.apply(null,D.days.map(function(x){return x.tot})),60),KS=['P','C','M','O','T'];
@@ -2455,7 +2568,7 @@ document.addEventListener('focusin',function(e){var t=e.target.closest?e.target.
 document.addEventListener('focusout',itipHide);
 window.addEventListener('scroll',itipHide,true);
 
-function reviewHTML(){return ui.rv==='insights'?insightsHTML():reviewWeekHTML()}
+function reviewHTML(){return ui.rv==='insights'?insightsHTML():ui.rv==='distract'?distractHTML():reviewWeekHTML()}
 
 /* ---------- study timer ---------- */
 var TK='jee-planner-timer',timer=null,tmI=0,baseTitle=document.title,audio=null;
@@ -3607,7 +3720,8 @@ document.addEventListener('click',function(e){
     case 'free-discard':closeOv();if(timer&&timer.up){stopTimer();toast('Session discarded.')}break;
     case 'timer-done':endTimer('done');break;
     case 'timer-stop':endTimer('stop');break;
-    case 'rv-tab':ui.rv=el.dataset.v==='insights'?'insights':'week';render();break;
+    case 'rv-tab':ui.rv=el.dataset.v==='insights'||el.dataset.v==='distract'?el.dataset.v:'week';render();break;
+    case 'ds-bud':SCR.bud=+el.dataset.v||60;scrSave();render();break;
     case 'ins-range':ui.ir=+el.dataset.n||0;render();break;
     case 'review-open':ui.view='review';ui.sel=TODAY;render();break;
     case 'review-hide':ui.hideReview=true;renderBanner();break;

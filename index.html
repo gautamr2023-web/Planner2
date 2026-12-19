@@ -1174,16 +1174,17 @@ function authDo(kind){
 
 /* ---------- PYQ tracker: last-5-years papers, chapter by chapter ---------- */
 var PQ_CH=(function(){
-  /* name, approx. share of questions in the last 5 years (%), class. Source: Careers360 five-year chapter weightage; merged chapters are split by hand */
+  /* name, share of questions in JEE Main 2024-26 papers (%), class, trend (u rising, d falling). Source: "JEE Main 25 Years Decoded" by Career Guidance Ashwin; chapters that the booklet splits are added together here */
   var L={
-    P:[['Units & Measurements',3.9,11],['Kinematics',5.8,11],['Laws of Motion',4.2,11],['Work, Energy & Power',3.9,11],['Centre of Mass & Rotation',4.9,11],['Gravitation',3.6,11],['Properties of Solids & Liquids',7.2,11],['Thermodynamics',3.8,11],['Kinetic Theory of Gases',3.1,11],['Oscillations & Waves',5.7,11],['Electrostatics',7.5,12],['Current Electricity',6.6,12],['Magnetism & Moving Charges',5.9,12],['EMI & AC',6.1,12],['EM Waves',3.0,12],['Ray & Wave Optics',8.1,12],['Dual Nature of Matter',3.8,12],['Atoms & Nuclei',5.6,12],['Semiconductors & Devices',4.1,12],['Experimental Skills',1.4,12]],
-    C:[['Some Basic Concepts (Mole)',4.3,11],['Atomic Structure',4.5,11],['Chemical Bonding',5.1,11],['Chemical Thermodynamics',4.3,11],['Solutions',4.9,12],['Chemical & Ionic Equilibrium',4.3,11],['Redox & Electrochemistry',5.5,12],['Chemical Kinetics',3.8,12],['Periodic Table & Periodicity',2.8,11],['p-Block Elements',5.6,11],['d & f-Block Elements',4.7,12],['Coordination Compounds',6.3,12],['GOC & Isomerism',4.6,11],['Hydrocarbons',5.7,11],['Haloalkanes & Haloarenes',2.0,12],['Alcohols, Phenols & Ethers',3.8,12],['Aldehydes, Ketones & Acids',3.8,12],['Amines',4.3,12],['Biomolecules',3.7,12],['Practical Chemistry',1.6,12]],
-    M:[['Sets, Relations & Functions',6.2,11],['Complex Numbers',4.2,11],['Quadratic Equations',3.5,11],['Matrices & Determinants',7.5,12],['Permutations & Combinations',4.8,11],['Binomial Theorem',4.9,11],['Sequences & Series',6.5,11],['Limits, Continuity & Differentiability',7.5,12],['Application of Derivatives',3.3,12],['Integrals',8.2,12],['Area Under Curves',3.0,12],['Differential Equations',5.3,12],['Straight Lines',4.5,11],['Circles',4.0,11],['Conic Sections',5.1,11],['3D Geometry',7.5,12],['Vector Algebra',5.8,12],['Probability',4.2,12],['Statistics',2.6,11],['Trigonometry',5.9,11],['Mathematical Reasoning',1.0,11]]
+    P:[['Units & Measurements',5.5,11,'u'],['Kinematics',4.7,11,''],['Laws of Motion',3.2,11,''],['Work, Energy & Power',3.4,11,''],['Centre of Mass & Rotation',6.6,11,''],['Gravitation',2.8,11,'d'],['Properties of Solids & Liquids',6.8,11,'u'],['Thermodynamics',5.7,11,''],['Kinetic Theory of Gases',2.6,11,'d'],['Oscillations & Waves',4.5,11,''],['Electrostatics',9.0,12,'u'],['Current Electricity',6.4,12,''],['Magnetism & Moving Charges',5.5,12,''],['EMI & AC',5.6,12,''],['EM Waves',2.8,12,''],['Ray & Wave Optics',10.5,12,'u'],['Dual Nature of Matter',3.7,12,''],['Atoms & Nuclei',5.5,12,''],['Semiconductors & Devices',3.8,12,''],['Experimental Skills',1.5,'11+12','']],
+    C:[['Some Basic Concepts (Mole)',3.6,11,''],['Atomic Structure',5.1,11,''],['Chemical Bonding',6.0,11,''],['Chemical Thermodynamics',5.0,11,''],['Solutions',4.7,12,''],['Chemical & Ionic Equilibrium',4.7,11,''],['Redox & Electrochemistry',6.7,'11+12',''],['Chemical Kinetics',4.5,12,''],['Periodic Table & Periodicity',4.4,11,'u'],['p-Block Elements',3.4,'11+12','d'],['d & f-Block Elements',6.1,12,'u'],['Coordination Compounds',7.4,12,''],['GOC & Isomerism',10.8,11,'u'],['Hydrocarbons',5.2,11,''],['Haloalkanes & Haloarenes',3.8,12,''],['Alcohols, Phenols & Ethers',4.5,12,''],['Aldehydes, Ketones & Acids',3.7,12,'d'],['Amines',4.5,12,''],['Biomolecules',4.3,12,''],['Practical Chemistry',1.8,'11+12','u']],
+    M:[['Sets, Relations & Functions',8.1,'11+12','u'],['Complex Numbers',3.8,11,'d'],['Quadratic Equations',3.6,11,''],['Matrices & Determinants',7.0,12,''],['Permutations & Combinations',3.8,11,''],['Binomial Theorem',4.2,11,'d'],['Sequences & Series',6.4,11,''],['Limits, Continuity & Differentiability',6.3,'11+12',''],['Application of Derivatives',2.8,12,'d'],['Integrals',6.6,12,''],['Area Under Curves',3.7,12,''],['Differential Equations',4.8,12,''],['Straight Lines',4.8,11,''],['Circles',3.5,11,''],['Conic Sections',6.5,11,'u'],['3D Geometry',7.2,12,''],['Vector Algebra',5.0,12,''],['Probability',4.1,'11+12',''],['Statistics',2.7,11,''],['Trigonometry',5.0,'11+12','u'],['Mathematical Reasoning',0,11,'']]
   },out=[];
-  ['P','C','M'].forEach(function(k){L[k].forEach(function(r,i){out.push({id:k.toLowerCase()+(i+1),s:k,n:r[0],w:r[1],g:r[2],o:i})})});
+  ['P','C','M'].forEach(function(k){L[k].forEach(function(r,i){out.push({id:k.toLowerCase()+(i+1),s:k,n:r[0],w:r[1],g:r[2],t:r[3],o:i})})});
   return out;
 })();
-var pqTier=function(c){return c.w>=6?'High':c.w>=4?'Medium':'Low'};
+var pqTier=function(c){return c.w>=6?'High':c.w>=3.5?'Medium':'Low'};
+var pqTr=function(c){return c.t==='u'?' \u25b2':c.t==='d'?' \u25bc':''};
 ui.pq={tab:'t',sub:'all',cl:'all',ord:'w',hide:false,tf:'all'};
 var PQL={};
 var PQ_EMPTY=function(){return {cfg:{y:null,c:[],x:[],u:0},cells:{}}};
@@ -1220,7 +1221,7 @@ function pqLast(){var n=new Date(),y=n.getFullYear();return n.getMonth()>=4?y:y-
 function pqYears(){var c=state.pq.cfg,ys=c.y&&c.y.length?c.y.slice():[0,1,2,3,4].map(function(i){return pqLast()-i});return ys.sort(function(a,b){return b-a})}
 function pqAll(){return PQ_CH.concat(state.pq.cfg.c)}
 function pqChap(id){return pqAll().filter(function(c){return c.id===id})[0]}
-function pqChaps(sub,cl){var x=state.pq.cfg.x,P=ui.pq;var l=pqAll().filter(function(c){return x.indexOf(c.id)<0&&(!sub||sub==='all'||c.s===sub)&&(!cl||cl==='all'||String(c.g)===String(cl))});if(P.ord!=='syl')l.sort(function(a,b){return (b.w||0)-(a.w||0)||(a.o||0)-(b.o||0)});return l}
+function pqChaps(sub,cl){var x=state.pq.cfg.x,P=ui.pq;var l=pqAll().filter(function(c){return x.indexOf(c.id)<0&&(!sub||sub==='all'||c.s===sub)&&(!cl||cl==='all'||String(c.g).indexOf(cl)>=0)});if(P.ord!=='syl')l.sort(function(a,b){return (b.w||0)-(a.w||0)||(a.o||0)-(b.o||0)});return l}
 function pqCfg(fn){var g=state.pq.cfg;fn(g);g.u=Date.now();persist();render()}
 function pqYrs(ys){ys=ys.slice().sort();if(ys.length>1&&ys[ys.length-1]-ys[0]===ys.length-1)return ys[0]+'–'+ys[ys.length-1];return ys.join(', ')}
 var pqMin=function(n){return clamp(n*25,25,180)};
@@ -1328,7 +1329,7 @@ function pqSummary(S){
 /* tracker: every chapter, every year */
 function pqTrack(){
   var P=ui.pq,ys=pqYears(),S=pqStats(P.sub,P.cl),h='';
-  var toolbar='<div class="pqtb"><p class="pqhelp">Tap a square: done, then revise, then to do. Tap a chapter to log questions and accuracy. '+(P.ord==='syl'?'':'Chapters with more questions in the last 5 years come first (High 6%+, Medium 4–6%, Low under 4%).')+'</p><span class="sp"></span><button class="btn sm" data-act="pq-hide" aria-pressed="'+!!P.hide+'">Hide finished chapters</button></div>';
+  var toolbar='<div class="pqtb"><p class="pqhelp">Tap a square: done, then revise, then to do. Tap a chapter to log questions and accuracy. '+(P.ord==='syl'?'':'Chapters with more questions in recent papers come first (High 6%+, Medium 3.5–6%, Low under 3.5% of questions in 2024–26; \u25b2 asked more often lately, \u25bc less).')+'</p><span class="sp"></span><button class="btn sm" data-act="pq-hide" aria-pressed="'+!!P.hide+'">Hide finished chapters</button></div>';
   var lg='<div class="pqlg"><span><i class="pqc done" style="width:14px;height:14px;border-radius:4px"></i>Done</span><span><i class="pqc rev" style="width:14px;height:14px;border-radius:4px"></i>Revise</span><span><i class="pqc sched" style="width:14px;height:14px;border-radius:4px"></i>Scheduled</span><span><i class="pqc bank" style="width:14px;height:14px;border-radius:4px"></i>In the bank</span><span><i class="pqc" style="width:14px;height:14px;border-radius:4px"></i>To do</span><span><i class="pqc skip" style="width:14px;height:14px;border-radius:4px"></i>Not in that paper</span></div>';
   var yh='<div class="pqr hd" style="--n:'+ys.length+'"><span>Chapter</span>'+ys.map(function(y){return '<span>\u2019'+String(y).slice(2)+'</span>'}).join('')+'<span></span></div>';
   ['P','C','M'].forEach(function(k){
@@ -1344,7 +1345,7 @@ function pqTrack(){
       (list.length?list.map(function(x){
         var c=x.c,f=0,t=0,a=0,q=0;
         x.cells.forEach(function(o){if(o.st!=='skip')t++;if(o.st==='done'||o.st==='rev')f++;a+=o.a;q+=Math.min(o.q,o.a)});
-        var small='<span class="pqw '+pqTier(c).charAt(0).toLowerCase()+'">'+pqTier(c)+'</span>'+(c.g?'Class '+c.g+' · ':'')+(f===t&&t?'<span class="ok">All done</span>':f+'/'+t+' done')+(a?' · '+Math.round(q/a*100)+'% right':'');
+        var small='<span class="pqw '+pqTier(c).charAt(0).toLowerCase()+'">'+pqTier(c)+pqTr(c)+'</span>'+(c.g?'Class '+c.g+' · ':'')+(f===t&&t?'<span class="ok">All done</span>':f+'/'+t+' done')+(a?' · '+Math.round(q/a*100)+'% right':'');
         return '<div class="pqr" style="--n:'+ys.length+'"><button class="pqn" data-act="pq-chap" data-c="'+c.id+'"><b>'+esc(c.n)+'</b><small>'+small+'</small></button>'+
           x.cells.map(function(o){return pqCellBtn(o)}).join('')+
           '<button class="pqsc" data-act="pq-sched" data-c="'+c.id+'" data-m="solve" title="Schedule the years you have left" aria-label="Schedule '+esc(c.n)+'"'+(x.cells.some(function(o){return o.st==='todo'||o.st==='sched'||o.st==='bank'})?'':' disabled')+'>+</button></div>';
@@ -1370,7 +1371,7 @@ function pqTodo(){
   state.tasks.forEach(function(t){
     if(!t.py||t.done||t.py.indexOf('|')<1)return;
     var i=pqParse(t.py),c=pqChap(i.id);
-    if(!c||(P.sub!=='all'&&c.s!==P.sub)||(P.cl!=='all'&&String(c.g)!==String(P.cl)))return;
+    if(!c||(P.sub!=='all'&&c.s!==P.sub)||(P.cl!=='all'&&String(c.g).indexOf(P.cl)<0))return;
     (t.date?sc:bk).push({t:t,c:c,i:i});
   });
   sc.sort(function(a,b){return a.t.date<b.t.date?-1:a.t.date>b.t.date?1:(a.t.start||0)-(b.t.start||0)});
@@ -1381,7 +1382,7 @@ function pqTodo(){
   if(!np.length&&!bk.length&&!sc.length&&!rv.length)return out+'<section class="card"><p class="empty">Nothing left here. Every chapter-year is done.</p></section>';
   if(show('np')&&np.length){
     out+='<section class="card"><header class="pqsh"><h3>Not planned yet<span class="n">'+np.length+' chapter'+(np.length===1?'':'s')+'</span></h3><div class="acts"><button class="btn sm" data-act="pq-bulk" data-m="bank">Add all to the bank</button><button class="btn sm pri" data-act="pq-bulk" data-m="slot">Add and schedule all</button></div></header>'+
-      np.map(function(x){return '<div class="pqt"><span class="chip k-'+x.c.s+'">'+x.c.s+'</span><div class="pqtx"><b>'+esc(x.c.n)+' <span class="pqw '+pqTier(x.c).charAt(0).toLowerCase()+'">'+pqTier(x.c)+'</span></b>'+chips(x.y)+'</div><div class="acts"><button class="btn sm" data-act="pq-sched" data-c="'+x.c.id+'" data-m="solve">Schedule</button></div></div>'}).join('')+'</section>';
+      np.map(function(x){return '<div class="pqt"><span class="chip k-'+x.c.s+'">'+x.c.s+'</span><div class="pqtx"><b>'+esc(x.c.n)+' <span class="pqw '+pqTier(x.c).charAt(0).toLowerCase()+'">'+pqTier(x.c)+pqTr(x.c)+'</span></b>'+chips(x.y)+'</div><div class="acts"><button class="btn sm" data-act="pq-sched" data-c="'+x.c.id+'" data-m="solve">Schedule</button></div></div>'}).join('')+'</section>';
   }
   if(show('bank')&&bk.length){
     out+='<section class="card"><header class="pqsh"><h3>In the bank<span class="n">'+bk.length+'</span></h3><div class="acts"><button class="btn sm" data-act="view" data-v="bank">Open the bank</button></div></header>'+

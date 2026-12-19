@@ -805,6 +805,9 @@ body.has-ex{padding-bottom:230px}
 }
 .pqan .xhr{grid-template-columns:minmax(100px,40%) minmax(0,1fr) auto}
 @media (max-width:640px){.pqan{grid-template-columns:minmax(0,1fr)}.pqan .xnts{grid-template-columns:minmax(0,1fr)}}
+.pqw{display:inline-block;font-size:10px;font-weight:700;line-height:15px;border-radius:4px;padding:0 5px;margin-right:6px;vertical-align:1px;border:1px solid var(--line-strong);color:var(--ink-3);font-style:normal}
+.pqw.h{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pqw.m{color:var(--ink);border-color:var(--ink-3)}
 </style>
 </head>
 <body>
@@ -1171,15 +1174,17 @@ function authDo(kind){
 
 /* ---------- PYQ tracker: last-5-years papers, chapter by chapter ---------- */
 var PQ_CH=(function(){
+  /* name, approx. share of questions in the last 5 years (%), class. Source: Careers360 five-year chapter weightage; merged chapters are split by hand */
   var L={
-    P:['Units & Measurements','Kinematics','Laws of Motion','Work, Energy & Power','Centre of Mass & Rotation','Gravitation','Properties of Solids & Liquids','Thermodynamics','Kinetic Theory of Gases','Oscillations & Waves','Electrostatics','Current Electricity','Magnetism & Moving Charges','EMI & AC','EM Waves','Ray & Wave Optics','Dual Nature of Matter','Atoms & Nuclei','Semiconductors & Devices','Experimental Skills'],
-    C:['Some Basic Concepts (Mole)','Atomic Structure','Chemical Bonding','Chemical Thermodynamics','Solutions','Chemical & Ionic Equilibrium','Redox & Electrochemistry','Chemical Kinetics','Periodic Table & Periodicity','p-Block Elements','d & f-Block Elements','Coordination Compounds','GOC & Isomerism','Hydrocarbons','Haloalkanes & Haloarenes','Alcohols, Phenols & Ethers','Aldehydes, Ketones & Acids','Amines','Biomolecules','Practical Chemistry'],
-    M:['Sets, Relations & Functions','Complex Numbers','Quadratic Equations','Matrices & Determinants','Permutations & Combinations','Binomial Theorem','Sequences & Series','Limits, Continuity & Differentiability','Application of Derivatives','Integrals','Area Under Curves','Differential Equations','Straight Lines','Circles','Conic Sections','3D Geometry','Vector Algebra','Probability','Statistics','Trigonometry','Mathematical Reasoning']
+    P:[['Units & Measurements',3.9,11],['Kinematics',5.8,11],['Laws of Motion',4.2,11],['Work, Energy & Power',3.9,11],['Centre of Mass & Rotation',4.9,11],['Gravitation',3.6,11],['Properties of Solids & Liquids',7.2,11],['Thermodynamics',3.8,11],['Kinetic Theory of Gases',3.1,11],['Oscillations & Waves',5.7,11],['Electrostatics',7.5,12],['Current Electricity',6.6,12],['Magnetism & Moving Charges',5.9,12],['EMI & AC',6.1,12],['EM Waves',3.0,12],['Ray & Wave Optics',8.1,12],['Dual Nature of Matter',3.8,12],['Atoms & Nuclei',5.6,12],['Semiconductors & Devices',4.1,12],['Experimental Skills',1.4,12]],
+    C:[['Some Basic Concepts (Mole)',4.3,11],['Atomic Structure',4.5,11],['Chemical Bonding',5.1,11],['Chemical Thermodynamics',4.3,11],['Solutions',4.9,12],['Chemical & Ionic Equilibrium',4.3,11],['Redox & Electrochemistry',5.5,12],['Chemical Kinetics',3.8,12],['Periodic Table & Periodicity',2.8,11],['p-Block Elements',5.6,11],['d & f-Block Elements',4.7,12],['Coordination Compounds',6.3,12],['GOC & Isomerism',4.6,11],['Hydrocarbons',5.7,11],['Haloalkanes & Haloarenes',2.0,12],['Alcohols, Phenols & Ethers',3.8,12],['Aldehydes, Ketones & Acids',3.8,12],['Amines',4.3,12],['Biomolecules',3.7,12],['Practical Chemistry',1.6,12]],
+    M:[['Sets, Relations & Functions',6.2,11],['Complex Numbers',4.2,11],['Quadratic Equations',3.5,11],['Matrices & Determinants',7.5,12],['Permutations & Combinations',4.8,11],['Binomial Theorem',4.9,11],['Sequences & Series',6.5,11],['Limits, Continuity & Differentiability',7.5,12],['Application of Derivatives',3.3,12],['Integrals',8.2,12],['Area Under Curves',3.0,12],['Differential Equations',5.3,12],['Straight Lines',4.5,11],['Circles',4.0,11],['Conic Sections',5.1,11],['3D Geometry',7.5,12],['Vector Algebra',5.8,12],['Probability',4.2,12],['Statistics',2.6,11],['Trigonometry',5.9,11],['Mathematical Reasoning',1.0,11]]
   },out=[];
-  ['P','C','M'].forEach(function(k){L[k].forEach(function(n,i){out.push({id:k.toLowerCase()+(i+1),s:k,n:n})})});
+  ['P','C','M'].forEach(function(k){L[k].forEach(function(r,i){out.push({id:k.toLowerCase()+(i+1),s:k,n:r[0],w:r[1],g:r[2],o:i})})});
   return out;
 })();
-ui.pq={tab:'t',sub:'all',hide:false,tf:'all'};
+var pqTier=function(c){return c.w>=6?'High':c.w>=4?'Medium':'Low'};
+ui.pq={tab:'t',sub:'all',cl:'all',ord:'w',hide:false,tf:'all'};
 var PQL={};
 var PQ_EMPTY=function(){return {cfg:{y:null,c:[],x:[],u:0},cells:{}}};
 if(!state.pq)state.pq=PQ_EMPTY();
@@ -1190,7 +1195,7 @@ function pqClean(p){
   if(!p||typeof p!=='object')return o;
   var g=p.cfg||{};
   if(Array.isArray(g.y)){var ys=g.y.map(Number).filter(function(y){return y>=2000&&y<=2100});if(ys.length)o.cfg.y=ys.slice(0,12)}
-  if(Array.isArray(g.c))o.cfg.c=g.c.filter(function(c){return c&&typeof c.id==='string'&&typeof c.n==='string'&&c.n&&'PCM'.indexOf(c.s)>=0&&c.s}).slice(0,80).map(function(c){return {id:c.id.slice(0,24),s:c.s,n:c.n.slice(0,60)}});
+  if(Array.isArray(g.c))o.cfg.c=g.c.filter(function(c){return c&&typeof c.id==='string'&&typeof c.n==='string'&&c.n&&'PCM'.indexOf(c.s)>=0&&c.s}).slice(0,80).map(function(c){return {id:c.id.slice(0,24),s:c.s,n:c.n.slice(0,60),w:Math.min(20,Math.max(0,+c.w||4)),g:+c.g===12?12:11,o:99}});
   if(Array.isArray(g.x))o.cfg.x=g.x.filter(function(s){return typeof s==='string'}).slice(0,200);
   o.cfg.u=+g.u||0;
   var cl=p.cells;
@@ -1215,7 +1220,7 @@ function pqLast(){var n=new Date(),y=n.getFullYear();return n.getMonth()>=4?y:y-
 function pqYears(){var c=state.pq.cfg,ys=c.y&&c.y.length?c.y.slice():[0,1,2,3,4].map(function(i){return pqLast()-i});return ys.sort(function(a,b){return b-a})}
 function pqAll(){return PQ_CH.concat(state.pq.cfg.c)}
 function pqChap(id){return pqAll().filter(function(c){return c.id===id})[0]}
-function pqChaps(sub){var x=state.pq.cfg.x;return pqAll().filter(function(c){return x.indexOf(c.id)<0&&(!sub||sub==='all'||c.s===sub)})}
+function pqChaps(sub,cl){var x=state.pq.cfg.x,P=ui.pq;var l=pqAll().filter(function(c){return x.indexOf(c.id)<0&&(!sub||sub==='all'||c.s===sub)&&(!cl||cl==='all'||String(c.g)===String(cl))});if(P.ord!=='syl')l.sort(function(a,b){return (b.w||0)-(a.w||0)||(a.o||0)-(b.o||0)});return l}
 function pqCfg(fn){var g=state.pq.cfg;fn(g);g.u=Date.now();persist();render()}
 function pqYrs(ys){ys=ys.slice().sort();if(ys.length>1&&ys[ys.length-1]-ys[0]===ys.length-1)return ys[0]+'–'+ys[ys.length-1];return ys.join(', ')}
 var pqMin=function(n){return clamp(n*25,25,180)};
@@ -1268,10 +1273,10 @@ function pqTap(k){
 }
 
 /* totals */
-function pqStats(sub){
+function pqStats(sub,cl){
   pqPrep();
   var ys=pqYears(),S={n:0,done:0,rev:0,sched:0,bank:0,todo:0,skip:0,a:0,q:0,cells:[],chap:[]};
-  pqChaps(sub).forEach(function(c){
+  pqChaps(sub,cl).forEach(function(c){
     var cs=ys.map(function(y){return pqCell(c,y)});
     S.chap.push({c:c,cells:cs});
     cs.forEach(function(o){S.n++;S[o.st]++;S.a+=o.a;S.q+=Math.min(o.q,o.a);S.cells.push(o)});
@@ -1298,8 +1303,9 @@ function pqHTML(){
   var todoN=S.todo+S.sched+S.bank+S.rev;
   var tabs=[['t','Tracker'],['todo','To do'+(todoN?' <span class="num bkn">'+todoN+'</span>':'')],['stats','Analytics']].map(function(x){return '<button data-act="pq-tab" data-v="'+x[0]+'" aria-pressed="'+(P.tab===x[0])+'">'+x[1]+'</button>'}).join('');
   var subs=P.tab==='stats'?'':'<div class="seg" role="group" aria-label="Subject">'+[['all','All'],['P','Physics'],['C','Chemistry'],['M','Maths']].map(function(x){return '<button data-act="pq-sub" data-v="'+x[0]+'" aria-pressed="'+(P.sub===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>';
+  var cls=P.tab==='stats'?'':'<div class="seg" role="group" aria-label="Class">'+[['all','11 + 12'],['11','Class 11'],['12','Class 12']].map(function(x){return '<button data-act="pq-cl" data-v="'+x[0]+'" aria-pressed="'+(P.cl===x[0])+'">'+x[1]+'</button>'}).join('')+'</div><div class="seg" role="group" aria-label="Order">'+[['w','Most asked first'],['syl','Syllabus order']].map(function(x){return '<button data-act="pq-ord" data-v="'+x[0]+'" aria-pressed="'+(P.ord===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>';
   var body=P.tab==='todo'?pqTodo():P.tab==='stats'?pqAnalytics(S):pqTrack();
-  return '<div class="pq">'+pqSummary(S)+'<div class="pqtb"><div class="seg" role="group" aria-label="PYQ section">'+tabs+'</div>'+subs+'</div>'+body+'</div>';
+  return '<div class="pq">'+pqSummary(S)+'<div class="pqtb"><div class="seg" role="group" aria-label="PYQ section">'+tabs+'</div>'+subs+cls+'</div>'+body+'</div>';
 }
 function pqSummary(S){
   var days=dayDiff(TODAY,state.settings.exam),pace=pqDone14(S)/14,wk=0,from=addDays(TODAY,-6);
@@ -1321,8 +1327,8 @@ function pqSummary(S){
 
 /* tracker: every chapter, every year */
 function pqTrack(){
-  var P=ui.pq,ys=pqYears(),S=pqStats(P.sub),h='';
-  var toolbar='<div class="pqtb"><p class="pqhelp">Tap a square: done, then revise, then to do. Tap a chapter to log questions and accuracy.</p><span class="sp"></span><button class="btn sm" data-act="pq-hide" aria-pressed="'+!!P.hide+'">Hide finished chapters</button></div>';
+  var P=ui.pq,ys=pqYears(),S=pqStats(P.sub,P.cl),h='';
+  var toolbar='<div class="pqtb"><p class="pqhelp">Tap a square: done, then revise, then to do. Tap a chapter to log questions and accuracy. '+(P.ord==='syl'?'':'Chapters with more questions in the last 5 years come first (High 6%+, Medium 4–6%, Low under 4%).')+'</p><span class="sp"></span><button class="btn sm" data-act="pq-hide" aria-pressed="'+!!P.hide+'">Hide finished chapters</button></div>';
   var lg='<div class="pqlg"><span><i class="pqc done" style="width:14px;height:14px;border-radius:4px"></i>Done</span><span><i class="pqc rev" style="width:14px;height:14px;border-radius:4px"></i>Revise</span><span><i class="pqc sched" style="width:14px;height:14px;border-radius:4px"></i>Scheduled</span><span><i class="pqc bank" style="width:14px;height:14px;border-radius:4px"></i>In the bank</span><span><i class="pqc" style="width:14px;height:14px;border-radius:4px"></i>To do</span><span><i class="pqc skip" style="width:14px;height:14px;border-radius:4px"></i>Not in that paper</span></div>';
   var yh='<div class="pqr hd" style="--n:'+ys.length+'"><span>Chapter</span>'+ys.map(function(y){return '<span>\u2019'+String(y).slice(2)+'</span>'}).join('')+'<span></span></div>';
   ['P','C','M'].forEach(function(k){
@@ -1338,7 +1344,7 @@ function pqTrack(){
       (list.length?list.map(function(x){
         var c=x.c,f=0,t=0,a=0,q=0;
         x.cells.forEach(function(o){if(o.st!=='skip')t++;if(o.st==='done'||o.st==='rev')f++;a+=o.a;q+=Math.min(o.q,o.a)});
-        var small=(f===t&&t?'<span class="ok">All done</span>':f+'/'+t+' done')+(a?' · '+Math.round(q/a*100)+'% right':'');
+        var small='<span class="pqw '+pqTier(c).charAt(0).toLowerCase()+'">'+pqTier(c)+'</span>'+(c.g?'Class '+c.g+' · ':'')+(f===t&&t?'<span class="ok">All done</span>':f+'/'+t+' done')+(a?' · '+Math.round(q/a*100)+'% right':'');
         return '<div class="pqr" style="--n:'+ys.length+'"><button class="pqn" data-act="pq-chap" data-c="'+c.id+'"><b>'+esc(c.n)+'</b><small>'+small+'</small></button>'+
           x.cells.map(function(o){return pqCellBtn(o)}).join('')+
           '<button class="pqsc" data-act="pq-sched" data-c="'+c.id+'" data-m="solve" title="Schedule the years you have left" aria-label="Schedule '+esc(c.n)+'"'+(x.cells.some(function(o){return o.st==='todo'||o.st==='sched'||o.st==='bank'})?'':' disabled')+'>+</button></div>';
@@ -1354,7 +1360,7 @@ function pqCellBtn(o){
 
 /* to do: what is left and what is already on the calendar */
 function pqTodo(){
-  var P=ui.pq,ys=pqYears(),np=[],rv=[],sc=[],bk=[],S=pqStats(P.sub);
+  var P=ui.pq,ys=pqYears(),np=[],rv=[],sc=[],bk=[],S=pqStats(P.sub,P.cl);
   S.chap.forEach(function(x){
     var t=[],r=[];
     x.cells.forEach(function(o){if(o.st==='todo')t.push(o.y);if(o.st==='rev'&&!o.plan)r.push(o.y)});
@@ -1364,7 +1370,7 @@ function pqTodo(){
   state.tasks.forEach(function(t){
     if(!t.py||t.done||t.py.indexOf('|')<1)return;
     var i=pqParse(t.py),c=pqChap(i.id);
-    if(!c||(P.sub!=='all'&&c.s!==P.sub))return;
+    if(!c||(P.sub!=='all'&&c.s!==P.sub)||(P.cl!=='all'&&String(c.g)!==String(P.cl)))return;
     (t.date?sc:bk).push({t:t,c:c,i:i});
   });
   sc.sort(function(a,b){return a.t.date<b.t.date?-1:a.t.date>b.t.date?1:(a.t.start||0)-(b.t.start||0)});
@@ -1375,7 +1381,7 @@ function pqTodo(){
   if(!np.length&&!bk.length&&!sc.length&&!rv.length)return out+'<section class="card"><p class="empty">Nothing left here. Every chapter-year is done.</p></section>';
   if(show('np')&&np.length){
     out+='<section class="card"><header class="pqsh"><h3>Not planned yet<span class="n">'+np.length+' chapter'+(np.length===1?'':'s')+'</span></h3><div class="acts"><button class="btn sm" data-act="pq-bulk" data-m="bank">Add all to the bank</button><button class="btn sm pri" data-act="pq-bulk" data-m="slot">Add and schedule all</button></div></header>'+
-      np.map(function(x){return '<div class="pqt"><span class="chip k-'+x.c.s+'">'+x.c.s+'</span><div class="pqtx"><b>'+esc(x.c.n)+'</b>'+chips(x.y)+'</div><div class="acts"><button class="btn sm" data-act="pq-sched" data-c="'+x.c.id+'" data-m="solve">Schedule</button></div></div>'}).join('')+'</section>';
+      np.map(function(x){return '<div class="pqt"><span class="chip k-'+x.c.s+'">'+x.c.s+'</span><div class="pqtx"><b>'+esc(x.c.n)+' <span class="pqw '+pqTier(x.c).charAt(0).toLowerCase()+'">'+pqTier(x.c)+'</span></b>'+chips(x.y)+'</div><div class="acts"><button class="btn sm" data-act="pq-sched" data-c="'+x.c.id+'" data-m="solve">Schedule</button></div></div>'}).join('')+'</section>';
   }
   if(show('bank')&&bk.length){
     out+='<section class="card"><header class="pqsh"><h3>In the bank<span class="n">'+bk.length+'</span></h3><div class="acts"><button class="btn sm" data-act="view" data-v="bank">Open the bank</button></div></header>'+
@@ -1551,7 +1557,7 @@ function pqSaveSched(form){
 function pqBulk(mode){
   pqPrep();
   var P=ui.pq,ys=pqYears(),lists={P:[],C:[],M:[]};
-  pqChaps(P.sub).forEach(function(c){var t=[];ys.forEach(function(y){if(pqCell(c,y).st==='todo')t.push(y)});if(t.length)lists[c.s].push({c:c,y:t})});
+  pqChaps(P.sub,P.cl).forEach(function(c){var t=[];ys.forEach(function(y){if(pqCell(c,y).st==='todo')t.push(y)});if(t.length)lists[c.s].push({c:c,y:t})});
   var order=[],i=0,more=true;
   while(more){more=false;['P','C','M'].forEach(function(k){if(lists[k][i]){order.push(lists[k][i]);more=true}});i++}
   if(!order.length){toast('Everything is already planned or done.');return}
@@ -1581,14 +1587,14 @@ function pqEditOv(keep){
     '<h3 id="peh">Years &amp; chapters</h3>'+
     '<div class="f"><span>Paper years to track</span><small>Pick the JEE Main years you want in the grid. The default is the last five.</small>'+chips+'<div class="acts"><button type="button" class="btn sm" data-act="pq-reset">Back to the last 5 years</button></div></div>'+
     '<div class="f"><span>Chapters</span><small>Untick a chapter to hide it. Your progress stays saved.</small><div class="pqcl">'+list+'</div></div>'+
-    '<form id="pac" class="f" autocomplete="off"><span>Add a chapter</span><div class="grid3" style="grid-template-columns:110px minmax(0,1fr) auto"><select name="s" aria-label="Subject" style="height:38px;border:1px solid var(--line-strong);border-radius:7px;background:var(--surface);padding:0 8px;color:var(--ink)"><option value="P">Physics</option><option value="C">Chemistry</option><option value="M">Maths</option></select><input name="n" maxlength="60" placeholder="Chapter name" aria-label="Chapter name" required><button class="btn pri" type="submit">Add</button></div></form>'+
+    '<form id="pac" class="f" autocomplete="off"><span>Add a chapter</span><div class="grid3" style="grid-template-columns:100px 90px minmax(0,1fr) auto"><select name="s" aria-label="Subject" style="height:38px;border:1px solid var(--line-strong);border-radius:7px;background:var(--surface);padding:0 8px;color:var(--ink)"><option value="P">Physics</option><option value="C">Chemistry</option><option value="M">Maths</option></select><select name="g" aria-label="Class" style="height:38px;border:1px solid var(--line-strong);border-radius:7px;background:var(--surface);padding:0 8px;color:var(--ink)"><option value="11">Class 11</option><option value="12">Class 12</option></select><input name="n" maxlength="60" placeholder="Chapter name" aria-label="Chapter name" required><button class="btn pri" type="submit">Add</button></div></form>'+
     '<div class="actions"><span style="flex:1"></span><button type="button" class="btn pri" data-act="close-ov">Done</button></div></div>');
   var s=$('#ov .sheet');if(s&&sc)s.scrollTop=sc;
 }
 function pqAddChap(form){
-  var fd=new FormData(form),n=String(fd.get('n')||'').trim(),s=String(fd.get('s')||'P');
+  var fd=new FormData(form),n=String(fd.get('n')||'').trim(),s=String(fd.get('s')||'P'),g=+fd.get('g')===12?12:11;
   if(!n)return;
-  pqCfg(function(g){g.c=g.c.concat([{id:'x'+uid(),s:s,n:n.slice(0,60)}])});
+  pqCfg(function(g){g.c=g.c.concat([{id:'x'+uid(),s:s,n:n.slice(0,60),w:4,g:g,o:99}])});
   pqEditOv(true);
 }
 function pqAct(a,el){
@@ -1596,6 +1602,8 @@ function pqAct(a,el){
   switch(a){
     case 'pq-tab':P.tab=el.dataset.v;render();break;
     case 'pq-sub':P.sub=el.dataset.v;render();break;
+    case 'pq-cl':P.cl=el.dataset.v;render();break;
+    case 'pq-ord':P.ord=el.dataset.v;render();break;
     case 'pq-hide':P.hide=!P.hide;render();break;
     case 'pq-tf':P.tf=el.dataset.v;render();break;
     case 'pq-go':P.tab='todo';P.tf=el.dataset.v;render();break;

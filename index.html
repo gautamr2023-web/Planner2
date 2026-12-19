@@ -714,6 +714,97 @@ body.has-ex{padding-bottom:230px}
 .fdr{max-height:min(44vh,420px);overflow-y:auto;display:flex;flex-direction:column;gap:6px;padding-right:2px}
 .fdr .blk.row small .mt{opacity:.9}
 @media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+/* PYQ tracker */
+.pq{display:flex;flex-direction:column;gap:12px}
+.pqtop{display:flex;flex-direction:column;gap:12px}
+.pqst{display:flex;flex-direction:column;gap:8px}
+.pqbar{display:flex;height:14px;border-radius:7px;overflow:hidden;gap:2px;background:var(--surface-2)}
+.pqbar i{display:block;height:100%;min-width:0}
+.pqbar.sm{height:8px;border-radius:4px}
+.pqlg{display:flex;flex-wrap:wrap;gap:6px 8px;font-size:12px;color:var(--ink-2)}
+.pqlg button,.pqlg span{display:inline-flex;align-items:center;gap:6px;border:1px solid transparent;background:none;border-radius:7px;padding:3px 8px;font-size:12px;color:var(--ink-2)}
+.pqlg button:hover{background:var(--surface-2);border-color:var(--line-strong)}
+.pqlg b{font-weight:700;color:var(--ink)}
+.pqlg i{width:11px;height:11px;border-radius:3px;display:inline-block;flex:none}
+.pqtb{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.pqtb .sp{flex:1}
+.pqhelp{font-size:12px;color:var(--ink-3);margin:0}
+.pqs{--c:var(--s-p)}
+.pqs.k-C{--c:var(--s-c)}.pqs.k-M{--c:var(--s-m)}
+.pqs>header{align-items:flex-start}
+.pqs>header h3{display:flex;align-items:center;gap:8px}
+.pqsm{display:flex;flex-direction:column;gap:5px;margin:-2px 0 6px}
+.pqsm .pqbar i.d{background:var(--c)}
+.pqrows{display:flex;flex-direction:column}
+.pqr{display:grid;grid-template-columns:minmax(0,1fr) repeat(var(--n),32px) 34px;gap:6px;align-items:center;padding:5px 0;border-top:1px solid var(--line)}
+.pqr.hd{border-top:0;padding:0 0 4px;font-size:11px;font-weight:700;color:var(--ink-3);text-align:center}
+.pqr.hd span:first-child{text-align:left}
+.pqn{border:0;background:none;text-align:left;padding:2px 4px;margin:0 -4px;border-radius:6px;display:flex;flex-direction:column;gap:0;min-width:0}
+.pqn:hover{background:var(--surface-2)}
+.pqn b{font-size:13.5px;font-weight:600;line-height:1.25}
+.pqn small{font-size:11.5px;color:var(--ink-3)}
+.pqn small .ok{color:var(--ok);font-weight:700}
+.pqc{width:32px;height:32px;border-radius:8px;border:1.5px solid var(--line-strong);background:var(--surface);display:inline-grid;place-items:center;padding:0;font-weight:800;font-size:13px;line-height:1;color:var(--ink-3);position:relative}
+.pqc:hover{border-color:var(--ink)}
+.pqc.done{background:var(--ok);border-color:var(--ok);color:var(--on-sub)}
+.pqc.rev{background:var(--x-amber);border-color:var(--x-amber);color:var(--on-x)}
+.pqc.sched{border-color:var(--s-p);background:color-mix(in srgb,var(--s-p) 16%,var(--surface));color:var(--s-p)}
+.pqc.sched::after{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.pqc.bank{border-style:dashed;border-color:var(--s-p);color:var(--s-p)}
+.pqc.bank::after{content:"";width:9px;height:9px;border-radius:50%;border:2px solid currentColor}
+.pqc.skip{background:var(--surface-2);border-style:dotted;color:var(--ink-3);opacity:.7}
+.pqc.pl::before{content:"";position:absolute;top:-4px;right:-4px;width:10px;height:10px;border-radius:50%;background:var(--s-p);border:2px solid var(--surface)}
+.pqsc{width:34px;height:32px;border:1px solid var(--line-strong);background:var(--surface);border-radius:8px;display:inline-grid;place-items:center;font-size:17px;font-weight:700;color:var(--ink-2);padding:0}
+.pqsc:hover{background:var(--surface-2);border-color:var(--ink)}
+.pqsc[disabled]{opacity:.35;cursor:default}
+.pqt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.pqt:first-of-type{border-top:0}
+.pqtx{display:flex;flex-direction:column;gap:4px;min-width:0}
+.pqtx b{font-size:13.5px;font-weight:600}
+.pqtx small{font-size:12px;color:var(--ink-3)}
+.pqys{display:flex;flex-wrap:wrap;gap:4px}
+.pqy{font-size:11px;font-weight:700;border-radius:5px;padding:1px 7px;background:var(--surface-2);border:1px solid var(--line-strong);color:var(--ink-2)}
+.pqy.rv{background:color-mix(in srgb,var(--x-amber) 22%,var(--surface));border-color:var(--x-amber)}
+.pqtag{font-size:10px;font-weight:700;border-radius:3px;padding:0 5px;line-height:15px;background:var(--over);color:var(--on-sub);font-style:normal;margin-left:6px;vertical-align:1px}
+.pqsh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;justify-content:space-between}
+.pqsh h3 span.n{font-weight:600;color:var(--ink-3);margin-left:6px}
+.pqhm{display:grid;grid-template-columns:84px repeat(var(--n),minmax(0,1fr));gap:4px;align-items:stretch}
+.pqhm .l{font-size:12px;font-weight:700;color:var(--ink-2);display:flex;align-items:center;gap:6px}
+.pqhm .y{font-size:11px;font-weight:700;color:var(--ink-3);text-align:center}
+.pqhc{border-radius:7px;padding:9px 2px;text-align:center;font-weight:700;font-size:13px;color:var(--ink);background:color-mix(in srgb,var(--c) calc(var(--p)*.7%),var(--surface-2))}
+.pqhc small{display:block;font-size:10.5px;font-weight:500;color:var(--ink-2)}
+.pqsb{display:grid;grid-template-columns:90px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:13px;margin:6px 0}
+.pqsb b{display:flex;align-items:center;gap:6px}
+.pqsb .v{text-align:right;font-weight:700}
+.pqyr{display:grid;grid-template-columns:44px minmax(0,1fr) 62px 62px;gap:8px;align-items:center}
+.pqyr.hd{font-size:11px;font-weight:700;color:var(--ink-3)}
+.pqyr b{font-size:14px}
+.pqyr select,.pqyr input{height:36px;border:1px solid var(--line-strong);border-radius:7px;background:var(--surface);padding:0 8px;font-size:14px;color:var(--ink);min-width:0;width:100%}
+.pqcfg{display:flex;flex-wrap:wrap;gap:6px}
+.pqcl{display:flex;flex-direction:column;gap:2px;max-height:34vh;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.pqcl label{display:flex;align-items:center;gap:8px;font-size:13px;padding:4px 0}
+.pqcl label input{width:16px;height:16px;margin:0}
+.pqcl .x{margin-left:auto;border:0;background:none;color:var(--over);font-size:16px;padding:0 6px}
+.pqcl h4{margin:8px 0 2px;font-size:12px;color:var(--ink-3)}
+.pqwh{display:flex;flex-direction:column;gap:6px}
+.pqwh label{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink)}
+.pqwh input[type=radio]{width:16px;height:16px;margin:0}
+.pqyc{display:flex;flex-direction:column;gap:6px}
+.pqyc label{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--ink)}
+.pqyc label input{width:16px;height:16px;margin:0}
+.pqyc label small{color:var(--ink-3);font-size:12px;font-weight:400;margin-left:auto}
+.pqyc label.off{opacity:.5}
+@media (max-width:520px){
+  .pqr{grid-template-columns:minmax(0,1fr) repeat(var(--n),28px) 30px;gap:4px}
+  .pqc{width:28px;height:28px;border-radius:7px;font-size:12px}
+  .pqsc{width:30px;height:28px}
+  .pqt{grid-template-columns:auto minmax(0,1fr)}
+  .pqt .acts{grid-column:1/-1}
+  .pqhm{grid-template-columns:62px repeat(var(--n),minmax(0,1fr))}
+  .pqsb{grid-template-columns:78px minmax(0,1fr) 40px}
+}
+.pqan .xhr{grid-template-columns:minmax(100px,40%) minmax(0,1fr) auto}
+@media (max-width:640px){.pqan{grid-template-columns:minmax(0,1fr)}.pqan .xnts{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -803,25 +894,25 @@ var tplStudy=function(k){return TEMPLATES[k].items.reduce(function(a,i){return a
 
 /* state */
 var LS='jee-planner-v1';
-var state={v:1,updated:0,su:0,del:{},settings:Object.assign({},DEFAULTS),tasks:[]};
+var state={v:1,updated:0,su:0,del:{},settings:Object.assign({},DEFAULTS),tasks:[],pq:{cfg:{y:null,c:[],x:[],u:0},cells:{}}};
 var idx=new Map();
 var ui={rv:'week',ir:30,bf:'all',hideMissed:false,hideReview:false,view:'month',sel:TODAY,menu:null,confirm:null,overlay:null,undo:null,tlKey:null,tf:{kind:'all',range:0},series:{tot:true,P:false,C:false,M:false},nseries:{tot:true,P:false,C:false,M:false},rank:'auto'};
-var pack=function(t){return [t.id,t.title,t.kind,t.type,t.date,t.start,t.dur,t.done?1:0,t.sample?1:0,t.test||0,t.from||'',t.log||0,t.u||0,t.pr||0,t.sn||'']};
-var unpack=function(a){return {id:a[0],title:a[1],kind:a[2],type:a[3],date:a[4]||'',start:a[5],dur:a[6],done:!!a[7],sample:!!a[8],test:a[9]&&typeof a[9]==='object'?a[9]:null,from:typeof a[10]==='string'?a[10]:'',log:a[11]&&typeof a[11]==='object'?a[11]:null,u:+a[12]||0,pr:[1,2,3].indexOf(+a[13])>=0?+a[13]:0,sn:typeof a[14]==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(a[14])?a[14]:''}};
+var pack=function(t){return [t.id,t.title,t.kind,t.type,t.date,t.start,t.dur,t.done?1:0,t.sample?1:0,t.test||0,t.from||'',t.log||0,t.u||0,t.pr||0,t.sn||'',t.py||'']};
+var unpack=function(a){return {id:a[0],title:a[1],kind:a[2],type:a[3],date:a[4]||'',start:a[5],dur:a[6],done:!!a[7],sample:!!a[8],test:a[9]&&typeof a[9]==='object'?a[9]:null,from:typeof a[10]==='string'?a[10]:'',log:a[11]&&typeof a[11]==='object'?a[11]:null,u:+a[12]||0,pr:[1,2,3].indexOf(+a[13])>=0?+a[13]:0,sn:typeof a[14]==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(a[14])?a[14]:'',py:typeof a[15]==='string'&&a[15].length<400?a[15]:''}};
 var fixTest=function(t){
   var x=t.test;
   if(x&&(!x.k||!(x.max>0)||typeof x.subs!=='string'||!x.subs))t.test=null;
   else if(x){x.syl=x.syl||'';x.res=x.res||null}
   return t;
 };
-var serialize=function(){return {v:1,updated:state.updated||0,su:state.su||0,del:state.del||{},settings:state.settings,tasks:state.tasks.map(pack)}};
+var serialize=function(){return {v:1,updated:state.updated||0,su:state.su||0,del:state.del||{},settings:state.settings,tasks:state.tasks.map(pack),pq:state.pq}};
 function hydrate(o){
   if(!o||o.v!==1||!Array.isArray(o.tasks)) return null;
   var s=Object.assign({},DEFAULTS,o.settings||{});
   var tasks=o.tasks.map(unpack).map(fixTest).filter(function(t){return SUBS[t.kind]&&t.dur>0&&t.id});
   tasks.forEach(function(t){if(!t.u)t.u=+o.updated||0});
   var dl={};if(o.del&&typeof o.del==='object')Object.keys(o.del).forEach(function(k){if(+o.del[k]>0)dl[k]=+o.del[k]});
-  return {v:1,updated:+o.updated||0,su:+o.su||+o.updated||0,del:dl,settings:s,tasks:tasks};
+  return {v:1,updated:+o.updated||0,su:+o.su||+o.updated||0,del:dl,settings:s,tasks:tasks,pq:pqClean(o.pq)};
 }
 var capC=null,tierC=new Map();
 function rebuild(){
@@ -944,7 +1035,7 @@ function stamp(){
   for(k in state.del)if(now-state.del[k]>90*864e5)delete state.del[k];
   var ss=canon(state.settings);if(ss!==SETSIG){SETSIG=ss;state.su=now}
 }
-function stSig(x){return canon({s:x.settings,su:x.su||0,d:x.del||{},t:x.tasks.slice().sort(function(a,b){return a.id<b.id?-1:a.id>b.id?1:0}).map(pack)})}
+function stSig(x){return canon({s:x.settings,su:x.su||0,d:x.del||{},p:x.pq||null,t:x.tasks.slice().sort(function(a,b){return a.id<b.id?-1:a.id>b.id?1:0}).map(pack)})}
 function mergeStates(loc,rem){
   var ls=stSig(loc),rs=stSig(rem),del={},k;
   [rem.del||{},loc.del||{}].forEach(function(o){for(k in o)if(!(del[k]>=o[k]))del[k]=o[k]});
@@ -963,7 +1054,7 @@ function mergeStates(loc,rem){
   });
   var now=Date.now();for(k in del)if(now-del[k]>90*864e5)delete del[k];
   var useRem=(rem.su||0)>(loc.su||0)||((rem.su||0)===(loc.su||0)&&rem.updated>loc.updated);
-  var m={v:1,updated:Math.max(loc.updated||0,rem.updated||0),su:Math.max(loc.su||0,rem.su||0),del:del,settings:Object.assign({},useRem?rem.settings:loc.settings),tasks:tasks};
+  var m={v:1,updated:Math.max(loc.updated||0,rem.updated||0),su:Math.max(loc.su||0,rem.su||0),del:del,settings:Object.assign({},useRem?rem.settings:loc.settings),tasks:tasks,pq:pqMerge(loc.pq,rem.pq)};
   var ms=stSig(m);
   return {state:m,local:ms!==ls,remote:ms!==rs};
 }
@@ -1076,6 +1167,461 @@ function authDo(kind){
     if(kind==='magic')authMsg('Check your email for the sign-in link.',true);
     else if(kind==='signup'&&!(r.data&&r.data.session))authMsg('Account created. Check your email to confirm it, then sign in.',true);
   },function(){authMsg('Could not reach the server. Check your connection.')});
+}
+
+/* ---------- PYQ tracker: last-5-years papers, chapter by chapter ---------- */
+var PQ_CH=(function(){
+  var L={
+    P:['Units & Measurements','Kinematics','Laws of Motion','Work, Energy & Power','Centre of Mass & Rotation','Gravitation','Properties of Solids & Liquids','Thermodynamics','Kinetic Theory of Gases','Oscillations & Waves','Electrostatics','Current Electricity','Magnetism & Moving Charges','EMI & AC','EM Waves','Ray & Wave Optics','Dual Nature of Matter','Atoms & Nuclei','Semiconductors & Devices','Experimental Skills'],
+    C:['Some Basic Concepts (Mole)','Atomic Structure','Chemical Bonding','Chemical Thermodynamics','Solutions','Chemical & Ionic Equilibrium','Redox & Electrochemistry','Chemical Kinetics','Periodic Table & Periodicity','p-Block Elements','d & f-Block Elements','Coordination Compounds','GOC & Isomerism','Hydrocarbons','Haloalkanes & Haloarenes','Alcohols, Phenols & Ethers','Aldehydes, Ketones & Acids','Amines','Biomolecules','Practical Chemistry'],
+    M:['Sets, Relations & Functions','Complex Numbers','Quadratic Equations','Matrices & Determinants','Permutations & Combinations','Binomial Theorem','Sequences & Series','Limits, Continuity & Differentiability','Application of Derivatives','Integrals','Area Under Curves','Differential Equations','Straight Lines','Circles','Conic Sections','3D Geometry','Vector Algebra','Probability','Statistics','Trigonometry','Mathematical Reasoning']
+  },out=[];
+  ['P','C','M'].forEach(function(k){L[k].forEach(function(n,i){out.push({id:k.toLowerCase()+(i+1),s:k,n:n})})});
+  return out;
+})();
+ui.pq={tab:'t',sub:'all',hide:false,tf:'all'};
+var PQL={};
+var PQ_EMPTY=function(){return {cfg:{y:null,c:[],x:[],u:0},cells:{}}};
+if(!state.pq)state.pq=PQ_EMPTY();
+
+/* clean whatever came from disk or the account */
+function pqClean(p){
+  var o=PQ_EMPTY();
+  if(!p||typeof p!=='object')return o;
+  var g=p.cfg||{};
+  if(Array.isArray(g.y)){var ys=g.y.map(Number).filter(function(y){return y>=2000&&y<=2100});if(ys.length)o.cfg.y=ys.slice(0,12)}
+  if(Array.isArray(g.c))o.cfg.c=g.c.filter(function(c){return c&&typeof c.id==='string'&&typeof c.n==='string'&&c.n&&'PCM'.indexOf(c.s)>=0&&c.s}).slice(0,80).map(function(c){return {id:c.id.slice(0,24),s:c.s,n:c.n.slice(0,60)}});
+  if(Array.isArray(g.x))o.cfg.x=g.x.filter(function(s){return typeof s==='string'}).slice(0,200);
+  o.cfg.u=+g.u||0;
+  var cl=p.cells;
+  if(cl&&typeof cl==='object')Object.keys(cl).forEach(function(k){
+    var m=cl[k];if(!Array.isArray(m)||!/^[\w-]+\|\d{4}$/.test(k))return;
+    o.cells[k]=[[0,1,2,3,4].indexOf(+m[0])>=0?+m[0]:0,Math.max(0,+m[1]||0),Math.max(0,+m[2]||0),+m[3]||0,typeof m[4]==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(m[4])?m[4]:'',+m[5]||0];
+  });
+  return o;
+}
+/* two devices: each cell keeps whichever edit is newer; the year and chapter setup keeps the newer one */
+function pqMerge(a,b){
+  a=pqClean(a);b=pqClean(b);
+  var pick=function(x,y,ux,uy){return ux>uy?x:uy>ux?y:(canon(x)>=canon(y)?x:y)};
+  var o=PQ_EMPTY();
+  o.cfg=pick(a.cfg,b.cfg,a.cfg.u,b.cfg.u);
+  var k;
+  for(k in a.cells)o.cells[k]=a.cells[k];
+  for(k in b.cells)o.cells[k]=o.cells[k]?pick(o.cells[k],b.cells[k],o.cells[k][3],b.cells[k][3]):b.cells[k];
+  return o;
+}
+function pqLast(){var n=new Date(),y=n.getFullYear();return n.getMonth()>=4?y:y-1}
+function pqYears(){var c=state.pq.cfg,ys=c.y&&c.y.length?c.y.slice():[0,1,2,3,4].map(function(i){return pqLast()-i});return ys.sort(function(a,b){return b-a})}
+function pqAll(){return PQ_CH.concat(state.pq.cfg.c)}
+function pqChap(id){return pqAll().filter(function(c){return c.id===id})[0]}
+function pqChaps(sub){var x=state.pq.cfg.x;return pqAll().filter(function(c){return x.indexOf(c.id)<0&&(!sub||sub==='all'||c.s===sub)})}
+function pqCfg(fn){var g=state.pq.cfg;fn(g);g.u=Date.now();persist();render()}
+function pqYrs(ys){ys=ys.slice().sort();if(ys.length>1&&ys[ys.length-1]-ys[0]===ys.length-1)return ys[0]+'–'+ys[ys.length-1];return ys.join(', ')}
+var pqMin=function(n){return clamp(n*25,25,180)};
+function pqParse(s){var rev=s.charAt(0)==='~';if(rev)s=s.slice(1);var i=s.indexOf('|');return {rev:rev,id:s.slice(0,i),ys:s.slice(i+1).split(',').map(Number).filter(Boolean)}}
+
+/* which tasks cover which chapter-year */
+function pqPrep(){
+  PQL={};
+  state.tasks.forEach(function(t){
+    if(!t.py||t.py.indexOf('|')<1)return;
+    var i=pqParse(t.py);
+    i.ys.forEach(function(y){var k=i.id+'|'+y;(PQL[k]=PQL[k]||{s:[],r:[]})[i.rev?'r':'s'].push(t)});
+  });
+}
+/* the real state of one square: what you marked, plus what your scheduled and finished tasks say */
+function pqCell(c,y){
+  var k=c.id+'|'+y,m=state.pq.cells[k]||[0,0,0,0,'',0],l=PQL[k]||{s:[],r:[]},st=m[0];
+  var o={k:k,y:y,c:c,m:st,a:m[1],q:m[2],u:m[3],d:'',st:'todo',tid:'',date:'',plan:''};
+  var byD=function(x,z){var p=x.date||'9',q=z.date||'9';return p<q?-1:p>q?1:0};
+  if(st===4){o.st='skip';return o}
+  var ds=l.s.filter(function(t){return t.done}),ps=l.s.filter(function(t){return !t.done}).sort(byD);
+  var rs=m[5]||0,dr=l.r.filter(function(t){return t.done&&(t.u||0)>rs}),pr=l.r.filter(function(t){return !t.done}).sort(byD);
+  var pl=null;
+  if(st===3){
+    if(dr.length){o.st='done';o.d=m[4];return o}
+    o.st='rev';o.d=m[4];pl=pr[0];
+  }else if(st===2||(st!==1&&ds.length)){
+    o.st='done';o.d=st===2?m[4]:(ds.map(function(t){return t.date}).filter(Boolean).sort()[0]||'');return o;
+  }else pl=ps[0];
+  if(pl){o.tid=pl.id;o.date=pl.date;o.plan=pl.date?'sched':'bank';if(o.st==='todo')o.st=o.plan}
+  return o;
+}
+function pqSet(k,fn){
+  var m=(state.pq.cells[k]||[0,0,0,0,'',0]).slice();
+  fn(m);m[3]=Date.now();state.pq.cells[k]=m;
+}
+function pqCommit(){persist();render()}
+function pqTap(k){
+  pqPrep();
+  var p=k.split('|'),c=pqChap(p[0]);if(!c)return;
+  var o=pqCell(c,+p[1]),hasDone=(PQL[k]||{s:[]}).s.some(function(t){return t.done});
+  pqSet(k,function(m){
+    if(o.st==='done'){m[0]=3;m[5]=Date.now();if(!m[4])m[4]=o.d||TODAY}
+    else if(o.st==='rev'){m[0]=hasDone?1:0;m[4]=''}
+    else if(o.st==='skip'){m[0]=0}
+    else{m[0]=2;m[4]=TODAY}
+  });
+  pqCommit();
+  var b=document.querySelector('[data-act="pq-cell"][data-k="'+k+'"]');if(b)b.focus();
+}
+
+/* totals */
+function pqStats(sub){
+  pqPrep();
+  var ys=pqYears(),S={n:0,done:0,rev:0,sched:0,bank:0,todo:0,skip:0,a:0,q:0,cells:[],chap:[]};
+  pqChaps(sub).forEach(function(c){
+    var cs=ys.map(function(y){return pqCell(c,y)});
+    S.chap.push({c:c,cells:cs});
+    cs.forEach(function(o){S.n++;S[o.st]++;S.a+=o.a;S.q+=Math.min(o.q,o.a);S.cells.push(o)});
+  });
+  S.tot=S.n-S.skip;S.fin=S.done+S.rev;S.left=S.todo+S.sched+S.bank;
+  S.pct=S.tot?S.fin/S.tot:0;
+  return S;
+}
+var pqSubName=function(k){return SUBS[k]};
+var pqCol=function(k){return k==='P'?'var(--s-p)':k==='C'?'var(--s-c)':'var(--s-m)'};
+function pqBar(S,cls){
+  var seg=[['done','var(--ok)'],['rev','var(--x-amber)'],['sched','var(--s-p)'],['bank','color-mix(in srgb,var(--s-p) 40%,var(--surface))'],['todo','var(--line-strong)']];
+  return '<div class="pqbar'+(cls?' '+cls:'')+'">'+seg.map(function(s){return S[s[0]]?'<i style="width:'+(S[s[0]]/Math.max(1,S.tot)*100).toFixed(2)+'%;background:'+s[1]+'"></i>':''}).join('')+'</div>';
+}
+function pqDone14(S){
+  var from=addDays(TODAY,-13),n=0;
+  S.cells.forEach(function(o){if((o.st==='done'||o.st==='rev')&&o.d&&o.d>=from&&o.d<=TODAY)n++});
+  return n;
+}
+
+/* ---------- the page ---------- */
+function pqHTML(){
+  var P=ui.pq,S=pqStats('all');
+  var todoN=S.todo+S.sched+S.bank+S.rev;
+  var tabs=[['t','Tracker'],['todo','To do'+(todoN?' <span class="num bkn">'+todoN+'</span>':'')],['stats','Analytics']].map(function(x){return '<button data-act="pq-tab" data-v="'+x[0]+'" aria-pressed="'+(P.tab===x[0])+'">'+x[1]+'</button>'}).join('');
+  var subs=P.tab==='stats'?'':'<div class="seg" role="group" aria-label="Subject">'+[['all','All'],['P','Physics'],['C','Chemistry'],['M','Maths']].map(function(x){return '<button data-act="pq-sub" data-v="'+x[0]+'" aria-pressed="'+(P.sub===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>';
+  var body=P.tab==='todo'?pqTodo():P.tab==='stats'?pqAnalytics(S):pqTrack();
+  return '<div class="pq">'+pqSummary(S)+'<div class="pqtb"><div class="seg" role="group" aria-label="PYQ section">'+tabs+'</div>'+subs+'</div>'+body+'</div>';
+}
+function pqSummary(S){
+  var days=dayDiff(TODAY,state.settings.exam),pace=pqDone14(S)/14,wk=0,from=addDays(TODAY,-6);
+  S.cells.forEach(function(o){if((o.st==='done'||o.st==='rev')&&o.d&&o.d>=from&&o.d<=TODAY)wk++});
+  var need=days>0&&S.left?S.left/days:0;
+  var tiles='<div class="sum">'+
+    '<div class="stat"><b class="num">'+Math.round(S.pct*100)+'%</b><span>'+S.fin+' of '+S.tot+' chapter-years done</span></div>'+
+    '<div class="stat"><b class="num">'+(S.a?Math.round(S.q/S.a*100)+'%':'—')+'</b><span>'+(S.a?'Accuracy on '+S.a+' questions':'Log questions to see accuracy')+'</span></div>'+
+    '<div class="stat"><b class="num">'+wk+'</b><span>Done in the last 7 days</span></div>'+
+    '<div class="stat"><b class="num">'+(!S.left?'Done':days<=0?'—':need<10?(Math.round(need*10)/10):Math.round(need))+'</b><span>'+(!S.left?'Nothing left to do':days<=0?'JEE Main date has passed':'a day needed for '+days+' days to JEE Main'+(pace?' · you do '+(Math.round(pace*10)/10):''))+'</span></div></div>';
+  var lg=[['done','Done',S.done,'var(--ok)'],['rev','Revise',S.rev,'var(--x-amber)'],['sched','Scheduled',S.sched,'var(--s-p)'],['bank','In the bank',S.bank,'color-mix(in srgb,var(--s-p) 40%,var(--surface))'],['todo','Not planned',S.todo,'var(--line-strong)']];
+  var go={done:'',rev:'rev',sched:'sched',bank:'bank',todo:'np'};
+  var leg='<div class="pqlg">'+lg.map(function(x){
+    var inner='<i style="background:'+x[3]+'"></i>'+x[1]+' <b class="num">'+x[2]+'</b>';
+    return go[x[0]]?'<button data-act="pq-go" data-v="'+go[x[0]]+'" title="Show these in the To do list">'+inner+'</button>':'<span>'+inner+'</span>';
+  }).join('')+'</div>';
+  return '<div class="pqtop">'+tiles+'<section class="card pqst">'+pqBar(S)+leg+'</section></div>';
+}
+
+/* tracker: every chapter, every year */
+function pqTrack(){
+  var P=ui.pq,ys=pqYears(),S=pqStats(P.sub),h='';
+  var toolbar='<div class="pqtb"><p class="pqhelp">Tap a square: done, then revise, then to do. Tap a chapter to log questions and accuracy.</p><span class="sp"></span><button class="btn sm" data-act="pq-hide" aria-pressed="'+!!P.hide+'">Hide finished chapters</button></div>';
+  var lg='<div class="pqlg"><span><i class="pqc done" style="width:14px;height:14px;border-radius:4px"></i>Done</span><span><i class="pqc rev" style="width:14px;height:14px;border-radius:4px"></i>Revise</span><span><i class="pqc sched" style="width:14px;height:14px;border-radius:4px"></i>Scheduled</span><span><i class="pqc bank" style="width:14px;height:14px;border-radius:4px"></i>In the bank</span><span><i class="pqc" style="width:14px;height:14px;border-radius:4px"></i>To do</span><span><i class="pqc skip" style="width:14px;height:14px;border-radius:4px"></i>Not in that paper</span></div>';
+  var yh='<div class="pqr hd" style="--n:'+ys.length+'"><span>Chapter</span>'+ys.map(function(y){return '<span>\u2019'+String(y).slice(2)+'</span>'}).join('')+'<span></span></div>';
+  ['P','C','M'].forEach(function(k){
+    if(P.sub!=='all'&&P.sub!==k)return;
+    var rows=S.chap.filter(function(x){return x.c.s===k});
+    if(!rows.length)return;
+    var SS={n:0,done:0,rev:0,sched:0,bank:0,todo:0,skip:0};
+    rows.forEach(function(x){x.cells.forEach(function(o){SS.n++;SS[o.st]++})});
+    SS.tot=SS.n-SS.skip;
+    var fin=SS.done+SS.rev,list=rows.filter(function(x){return !P.hide||x.cells.some(function(o){return o.st==='todo'||o.st==='sched'||o.st==='bank'||o.st==='rev'})});
+    h+='<section class="card pqs k-'+k+'"><header><h3><span class="chip k-'+k+'">'+k+'</span>'+SUBS[k]+'<small>'+fin+' of '+SS.tot+' done · '+Math.round(SS.tot?fin/SS.tot*100:0)+'%</small></h3></header>'+
+      '<div class="pqsm">'+pqBar(SS,'sm')+'</div><div class="pqrows">'+yh+
+      (list.length?list.map(function(x){
+        var c=x.c,f=0,t=0,a=0,q=0;
+        x.cells.forEach(function(o){if(o.st!=='skip')t++;if(o.st==='done'||o.st==='rev')f++;a+=o.a;q+=Math.min(o.q,o.a)});
+        var small=(f===t&&t?'<span class="ok">All done</span>':f+'/'+t+' done')+(a?' · '+Math.round(q/a*100)+'% right':'');
+        return '<div class="pqr" style="--n:'+ys.length+'"><button class="pqn" data-act="pq-chap" data-c="'+c.id+'"><b>'+esc(c.n)+'</b><small>'+small+'</small></button>'+
+          x.cells.map(function(o){return pqCellBtn(o)}).join('')+
+          '<button class="pqsc" data-act="pq-sched" data-c="'+c.id+'" data-m="solve" title="Schedule the years you have left" aria-label="Schedule '+esc(c.n)+'"'+(x.cells.some(function(o){return o.st==='todo'||o.st==='sched'||o.st==='bank'})?'':' disabled')+'>+</button></div>';
+      }).join(''):'<p class="empty" style="margin:10px 0 2px">Every chapter here is finished.</p>')+'</div></section>';
+  });
+  return toolbar+lg+(h||'<section class="card"><p class="empty">No chapters to show. Use “Years &amp; chapters” to add some.</p></section>');
+}
+function pqCellBtn(o){
+  var g={done:'\u2713',rev:'R',skip:'\u2013'}[o.st]||'',lab={todo:'to do',sched:'scheduled',bank:'in the bank',done:'done',rev:'to revise',skip:'not in that paper'}[o.st];
+  var tip=o.c.n+' · '+o.y+'\n'+lab.charAt(0).toUpperCase()+lab.slice(1)+(o.date?' · '+shortDate(o.date):'')+(o.plan&&o.st==='rev'?' · revision '+(o.date?'on '+shortDate(o.date):'in the bank'):'')+(o.a?'\n'+Math.min(o.q,o.a)+' of '+o.a+' right':'');
+  return '<button class="pqc '+o.st+(o.plan&&o.st==='rev'?' pl':'')+'" data-act="pq-cell" data-k="'+o.k+'" title="'+esc(tip)+'" aria-label="'+esc(o.c.n+' '+o.y+': '+lab)+'">'+g+'</button>';
+}
+
+/* to do: what is left and what is already on the calendar */
+function pqTodo(){
+  var P=ui.pq,ys=pqYears(),np=[],rv=[],sc=[],bk=[],S=pqStats(P.sub);
+  S.chap.forEach(function(x){
+    var t=[],r=[];
+    x.cells.forEach(function(o){if(o.st==='todo')t.push(o.y);if(o.st==='rev'&&!o.plan)r.push(o.y)});
+    if(t.length)np.push({c:x.c,y:t});
+    if(r.length)rv.push({c:x.c,y:r});
+  });
+  state.tasks.forEach(function(t){
+    if(!t.py||t.done||t.py.indexOf('|')<1)return;
+    var i=pqParse(t.py),c=pqChap(i.id);
+    if(!c||(P.sub!=='all'&&c.s!==P.sub))return;
+    (t.date?sc:bk).push({t:t,c:c,i:i});
+  });
+  sc.sort(function(a,b){return a.t.date<b.t.date?-1:a.t.date>b.t.date?1:(a.t.start||0)-(b.t.start||0)});
+  var f=P.tf,show=function(k){return f==='all'||f===k};
+  var flt=[['all','All',np.length+bk.length+sc.length+rv.length],['np','Not planned',np.length],['bank','In the bank',bk.length],['sched','Scheduled',sc.length],['rev','Revise',rv.length]].map(function(x){return '<button data-act="pq-tf" data-v="'+x[0]+'" aria-pressed="'+(f===x[0])+'">'+x[1]+' <span class="num bkn">'+x[2]+'</span></button>'}).join('');
+  var chips=function(a,cls){return '<span class="pqys">'+a.map(function(y){return '<span class="pqy '+(cls||'')+'">'+y+'</span>'}).join('')+'</span>'};
+  var out='<div class="pqtb"><div class="seg" role="group" aria-label="Show">'+flt+'</div></div>';
+  if(!np.length&&!bk.length&&!sc.length&&!rv.length)return out+'<section class="card"><p class="empty">Nothing left here. Every chapter-year is done.</p></section>';
+  if(show('np')&&np.length){
+    out+='<section class="card"><header class="pqsh"><h3>Not planned yet<span class="n">'+np.length+' chapter'+(np.length===1?'':'s')+'</span></h3><div class="acts"><button class="btn sm" data-act="pq-bulk" data-m="bank">Add all to the bank</button><button class="btn sm pri" data-act="pq-bulk" data-m="slot">Add and schedule all</button></div></header>'+
+      np.map(function(x){return '<div class="pqt"><span class="chip k-'+x.c.s+'">'+x.c.s+'</span><div class="pqtx"><b>'+esc(x.c.n)+'</b>'+chips(x.y)+'</div><div class="acts"><button class="btn sm" data-act="pq-sched" data-c="'+x.c.id+'" data-m="solve">Schedule</button></div></div>'}).join('')+'</section>';
+  }
+  if(show('bank')&&bk.length){
+    out+='<section class="card"><header class="pqsh"><h3>In the bank<span class="n">'+bk.length+'</span></h3><div class="acts"><button class="btn sm" data-act="view" data-v="bank">Open the bank</button></div></header>'+
+      bk.map(function(x){return '<div class="pqt"><span class="chip k-'+x.c.s+'">'+x.c.s+'</span><div class="pqtx"><b>'+esc(x.t.title)+'</b><small>'+dur(x.t.dur)+(x.i.rev?' · revision':'')+'</small></div><div class="acts"><button class="btn sm" data-act="pq-slot" data-id="'+x.t.id+'">Next free slot</button><button class="btn sm" data-act="edit" data-id="'+x.t.id+'">Pick a day</button></div></div>'}).join('')+'</section>';
+  }
+  if(show('sched')&&sc.length){
+    out+='<section class="card"><header class="pqsh"><h3>Scheduled<span class="n">'+sc.length+'</span></h3></header>'+
+      sc.map(function(x){var od=x.t.date<TODAY;return '<div class="pqt"><span class="chip k-'+x.c.s+'">'+x.c.s+'</span><div class="pqtx"><b>'+esc(x.t.title)+(od?'<em class="pqtag">Overdue</em>':'')+'</b><small>'+shortDate(x.t.date)+(x.t.start!=null?' · '+clock(x.t.start):'')+' · '+dur(x.t.dur)+'</small></div><div class="acts"><button class="btn sm" data-act="fd-goto" data-date="'+x.t.date+'">Open day</button><button class="btn sm" data-act="toggle" data-id="'+x.t.id+'">Mark done</button></div></div>'}).join('')+'</section>';
+  }
+  if(show('rev')&&rv.length){
+    out+='<section class="card"><header class="pqsh"><h3>To revise<span class="n">'+rv.length+' chapter'+(rv.length===1?'':'s')+'</span></h3></header>'+
+      rv.map(function(x){return '<div class="pqt"><span class="chip k-'+x.c.s+'">'+x.c.s+'</span><div class="pqtx"><b>'+esc(x.c.n)+'</b>'+chips(x.y,'rv')+'</div><div class="acts"><button class="btn sm" data-act="pq-sched" data-c="'+x.c.id+'" data-m="rev">Schedule revision</button></div></div>'}).join('')+'</section>';
+  }
+  if(out.indexOf('<section')<0)out+='<section class="card"><p class="empty">Nothing in this list.</p></section>';
+  return out;
+}
+
+/* analytics */
+function pqAnalytics(S){
+  var ys=pqYears(),days=dayDiff(TODAY,state.settings.exam),pace=pqDone14(S)/14,notes=[],N=function(c,h,t){notes.push('<li class="xnt '+c+'"><b>'+h+'</b><span>'+t+'</span></li>')};
+  if(!S.tot){return '<section class="card"><p class="empty">Add some chapters or years to see analytics.</p></section>'}
+  var sub={};['P','C','M'].forEach(function(k){var o={n:0,fin:0,skip:0,a:0,q:0};S.cells.forEach(function(c){if(c.c.s!==k)return;o.n++;if(c.st==='skip')o.skip++;if(c.st==='done'||c.st==='rev')o.fin++;o.a+=c.a;o.q+=Math.min(c.q,c.a)});o.tot=o.n-o.skip;o.p=o.tot?o.fin/o.tot:null;sub[k]=o});
+  /* forecast */
+  if(!S.left)N('good','Every chapter-year is finished','Use the Revise list and your accuracy numbers to decide what to repeat.');
+  else if(days<=0)N('info','The JEE Main date has passed','Change the date in settings if it moved.');
+  else if(pace>0){
+    var fd=addDays(TODAY,Math.ceil(S.left/pace)),gap=dayDiff(fd,state.settings.exam);
+    if(gap>=0)N('good','On track','At '+(Math.round(pace*10)/10)+' a day you finish around '+shortDate(fd)+', '+gap+' day'+(gap===1?'':'s')+' before JEE Main.');
+    else N('warn','Behind pace',gap<-60?'At '+(Math.round(pace*10)/10)+' a day you will not finish before JEE Main. You need about '+(Math.round(S.left/days*10)/10)+' a day.':'At '+(Math.round(pace*10)/10)+' a day you would finish '+(-gap)+' day'+(gap===-1?'':'s')+' after JEE Main. You need about '+(Math.round(S.left/days*10)/10)+' a day.');
+  }else N('info','No forecast yet','Mark chapter-years as you finish them. To clear the '+S.left+' left before JEE Main you need about '+(Math.round(S.left/days*10)/10)+' a day.');
+  if(S.todo)N('warn',S.todo+' chapter-year'+(S.todo===1?' is':'s are')+' not on your calendar','Open To do, then Not planned, and add them all in one tap.');
+  var od=state.tasks.filter(function(t){return t.py&&!t.done&&t.date&&t.date<TODAY}).length;
+  if(od)N('warn',od+' PYQ task'+(od===1?' is':'s are')+' overdue','Move them to the bank or give them a new day from the Scheduled list.');
+  var ks=['P','C','M'].filter(function(k){return sub[k].p!=null}).sort(function(a,b){return sub[a].p-sub[b].p});
+  if(ks.length>1&&sub[ks[ks.length-1]].p-sub[ks[0]].p>=.1)N('info',SUBS[ks[0]]+' is furthest behind','Only '+Math.round(sub[ks[0]].p*100)+'% of its chapter-years are done, against '+Math.round(sub[ks[ks.length-1]].p*100)+'% in '+SUBS[ks[ks.length-1]]+'.');
+  var weak=[];S.chap.forEach(function(x){var a=0,q=0;x.cells.forEach(function(o){a+=o.a;q+=Math.min(o.q,o.a)});if(a>=10)weak.push({c:x.c,a:a,q:q,r:q/a})});
+  weak.sort(function(a,b){return a.r-b.r});
+  var low=weak.filter(function(w){return w.r<.6});
+  if(low.length)N('warn','Low accuracy in '+low.slice(0,3).map(function(w){return esc(w.c.n)+' ('+Math.round(w.r*100)+'%)'}).join(', '),'Go back to theory and solved examples before doing more papers there.');
+  if(S.rev)N('info',S.rev+' chapter-year'+(S.rev===1?'':'s')+' marked Revise','They count as done, but repeat them once more before the exam.');
+  var yp=ys.map(function(y){var f=0,t=0;S.cells.forEach(function(o){if(o.y!==y||o.st==='skip')return;t++;if(o.st==='done'||o.st==='rev')f++});return {y:y,p:t?f/t:null,f:f,t:t}}).filter(function(x){return x.p!=null});
+  var cards='<ul class="xnts" style="grid-column:1/-1">'+notes.join('')+'</ul>';
+  /* subject bars */
+  var sb=['P','C','M'].map(function(k){
+    var SS={n:0,done:0,rev:0,sched:0,bank:0,todo:0,skip:0};
+    S.cells.forEach(function(o){if(o.c.s===k){SS.n++;SS[o.st]++}});SS.tot=SS.n-SS.skip;
+    return '<div class="pqsb"><b><span class="chip k-'+k+'">'+k+'</span>'+SUBS[k]+'</b>'+pqBar(SS,'sm')+'<span class="v num">'+Math.round(SS.tot?(SS.done+SS.rev)/SS.tot*100:0)+'%</span></div>';
+  }).join('');
+  var subCard=icard('Progress by subject','done, revise, scheduled and still open',sb+'<div class="pqlg" style="margin-top:6px"><span><i style="background:var(--ok)"></i>Done</span><span><i style="background:var(--x-amber)"></i>Revise</span><span><i style="background:var(--s-p)"></i>Scheduled</span><span><i style="background:color-mix(in srgb,var(--s-p) 40%,var(--surface))"></i>In the bank</span><span><i style="background:var(--line-strong)"></i>Not planned</span></div>');
+  /* heat grid */
+  var hm='<div class="pqhm" style="--n:'+ys.length+'"><span></span>'+ys.map(function(y){return '<span class="y">'+y+'</span>'}).join('');
+  ['P','C','M'].forEach(function(k){
+    hm+='<span class="l"><span class="chip k-'+k+'">'+k+'</span>'+({P:'Phys',C:'Chem',M:'Maths'}[k])+'</span>';
+    ys.forEach(function(y){
+      var f=0,t=0;S.cells.forEach(function(o){if(o.c.s!==k||o.y!==y||o.st==='skip')return;t++;if(o.st==='done'||o.st==='rev')f++});
+      var p=t?Math.round(f/t*100):0;
+      hm+='<span class="pqhc" style="--c:'+pqCol(k)+';--p:'+p+'" title="'+SUBS[k]+' '+y+': '+f+' of '+t+' chapters done">'+(t?p+'%':'–')+'<small>'+f+'/'+t+'</small></span>';
+    });
+  });
+  hm+='</div>';
+  var worstY=yp.slice().sort(function(a,b){return a.p-b.p})[0];
+  var heatCard=icard('Subject by year','share of chapters done in each paper year',hm+(worstY&&yp.length>1?'<p class="xca">Least done year: <b>'+worstY.y+'</b> at '+Math.round(worstY.p*100)+'%.</p>':''));
+  /* accuracy */
+  var accRows=['P','C','M'].filter(function(k){return sub[k].a>0}).map(function(k){var r=sub[k].q/sub[k].a;return {lab:'<i class="xdot" style="background:'+pqCol(k)+'"></i>'+SUBS[k],w:r,col:pqCol(k),val:Math.round(r*100)+'%',tip:SUBS[k]+'\n'+sub[k].q+' of '+sub[k].a+' right'}});
+  var chRows=weak.slice(0,8).map(function(w){return {lab:esc(w.c.n),w:w.r,col:w.r<.5?'var(--over)':w.r<.7?'var(--x-amber)':'var(--ok)',val:Math.round(w.r*100)+'%',tip:w.c.n+'\n'+w.q+' of '+w.a+' right'}});
+  var accCard=icard('Accuracy','questions you logged, lowest chapters first',(accRows.length?hRows(accRows)+'<p class="xca" style="margin-top:12px"><b>Chapters to repeat</b> (10+ questions logged)</p>'+(chRows.length?hRows(chRows):'<p class="xca">Log at least 10 questions in a chapter to rank it.</p>'):iempty('Tap a chapter and enter how many questions you tried and got right. Accuracy shows here.')));
+  /* pace */
+  var wk0=startOfWeek(TODAY),weeks=[],mx=1;
+  for(var i=7;i>=0;i--)weeks.push({s:addDays(wk0,-7*i),n:0});
+  S.cells.forEach(function(o){if((o.st==='done'||o.st==='rev')&&o.d){var s=startOfWeek(o.d);weeks.forEach(function(w){if(w.s===s)w.n++})}});
+  weeks.forEach(function(w){if(w.n>mx)mx=w.n});
+  var need=days>0&&S.left?S.left/days*7:0;
+  var paceCard=icard('Weekly pace','chapter-years finished each week',colChart(weeks.map(function(w,i){var d=parse(w.s);return {h:w.n?w.n/mx:null,v:w.n||'',lab:d.getDate()+' '+MON[d.getMonth()],col:i===7?'var(--ok)':'color-mix(in srgb,var(--ok) 60%,var(--surface))',tip:'Week of '+shortDate(w.s)+'\n'+w.n+' finished'}}),'Chapter-years finished per week')+
+    '<p class="xca">'+(need?'To finish before JEE Main you need about <b>'+(Math.round(need*10)/10)+' a week</b>. ':'')+(pace?'Your last 14 days: <b>'+(Math.round(pace*7*10)/10)+' a week</b>.':'Finish a few and your weekly pace appears here.')+'</p>');
+  return '<div class="xig pqan">'+cards+subCard+heatCard+accCard+paceCard+'</div>';
+}
+
+/* ---------- sheets ---------- */
+function pqChapOv(id){
+  pqPrep();
+  var c=pqChap(id);if(!c)return;
+  ui.overlay={kind:'pyqc',id:id};
+  var ys=pqYears(),plan=[];
+  var rows=ys.map(function(y){
+    var o=pqCell(c,y),cur=o.st==='sched'||o.st==='bank'?'todo':o.st;
+    if(o.plan)plan.push(y+(o.date?' on '+shortDate(o.date):' in the bank'));
+    return '<div class="pqyr"><b>'+y+'</b><select name="s'+y+'" aria-label="'+y+' status">'+[['todo','To do'],['done','Done'],['rev','Revise'],['skip','Not in that paper']].map(function(x){return '<option value="'+x[0]+'"'+(cur===x[0]?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select>'+
+      '<input type="number" name="a'+y+'" min="0" max="999" inputmode="numeric" placeholder="0" value="'+(o.a||'')+'" aria-label="'+y+' questions tried"><input type="number" name="q'+y+'" min="0" max="999" inputmode="numeric" placeholder="0" value="'+(o.q||'')+'" aria-label="'+y+' questions right"></div>';
+  }).join('');
+  openOv('<form class="sheet" id="pcf" role="dialog" aria-modal="true" aria-labelledby="pch" autocomplete="off">'+
+    '<h3 id="pch">'+esc(c.n)+'</h3><p class="hint" style="margin:-6px 0 0">'+SUBS[c.s]+' · set each year, and note how many questions you tried and got right.</p>'+
+    '<div class="pqyr hd"><span>Year</span><span>Status</span><span>Tried</span><span>Right</span></div>'+rows+
+    (plan.length?'<p class="hint" style="margin:0">On your calendar: '+esc(plan.join(', '))+'</p>':'')+
+    '<div class="actions"><button type="button" class="btn" data-act="close-ov">Cancel</button><button type="button" class="btn" data-act="pq-alldone">Mark all done</button><button type="button" class="btn" data-act="pq-sched" data-c="'+c.id+'" data-m="solve">Schedule…</button><span class="sp" style="flex:1"></span><button type="submit" class="btn pri">Save</button></div></form>');
+}
+function pqSaveChap(form){
+  var fd=new FormData(form),c=pqChap(ui.overlay&&ui.overlay.id);if(!c)return;
+  pqPrep();
+  var n=0;
+  pqYears().forEach(function(y){
+    var o=pqCell(c,y),want=String(fd.get('s'+y)||'todo'),a=clamp(Math.round(+fd.get('a'+y)||0),0,999),q=clamp(Math.round(+fd.get('q'+y)||0),0,a);
+    var cur=o.st==='sched'||o.st==='bank'?'todo':o.st;
+    if(want===cur&&a===o.a&&q===Math.min(o.q,o.a))return;
+    var hasDone=(PQL[o.k]||{s:[]}).s.some(function(t){return t.done});
+    pqSet(o.k,function(m){
+      m[1]=a;m[2]=q;
+      if(want!==cur){
+        if(want==='done'){m[0]=2;m[4]=m[4]||TODAY}
+        else if(want==='rev'){m[0]=3;m[5]=Date.now();m[4]=m[4]||o.d||TODAY}
+        else if(want==='skip'){m[0]=4;m[4]=''}
+        else{m[0]=hasDone?1:0;m[4]=''}
+      }
+    });
+    n++;
+  });
+  closeOv();
+  if(n)pqCommit();
+  toast(n?'Saved '+c.n:'Nothing changed');
+}
+function pqTask(c,ys,rev,d){
+  return {id:uid(),title:(rev?'Revise PYQs: ':'PYQ: ')+c.n+' ('+pqYrs(ys)+')',kind:c.s,type:rev?'Revision':'PYQ',date:'',start:null,dur:d,done:false,sample:false,from:'',py:(rev?'~':'')+c.id+'|'+ys.join(',')};
+}
+function pqSchedOv(cid,mode){
+  pqPrep();
+  var c=pqChap(cid);if(!c)return;
+  var rev=mode==='rev';
+  ui.overlay={kind:'pyqs',id:cid,mode:mode};
+  var ys=pqYears(),n=0;
+  var rows=ys.map(function(y){
+    var o=pqCell(c,y),ok=rev?o.st==='rev':(o.st==='todo'||o.st==='sched'||o.st==='bank'),pre=rev?(o.st==='rev'&&!o.plan):o.st==='todo';
+    if(pre)n++;
+    var note=!ok?(o.st==='done'?'Done':o.st==='rev'?'Marked revise':o.st==='skip'?'Not in that paper':''):o.plan?(o.date?'Already on '+shortDate(o.date):'Already in the bank'):'';
+    return '<label class="'+(ok?'':'off')+'"><input type="checkbox" name="yr" value="'+y+'"'+(pre?' checked':'')+(ok?'':' disabled')+'>'+y+'<small>'+note+'</small></label>';
+  }).join('');
+  var d0=pqMin(Math.max(1,n)),date=ui.sel>=TODAY?ui.sel:TODAY,st=findSlot(date,d0,360,null);
+  var stv=st!=null&&st>=0?pad(Math.floor(st/60))+':'+pad(st%60):'';
+  openOv('<form class="sheet" id="psf" role="dialog" aria-modal="true" aria-labelledby="psh" autocomplete="off">'+
+    '<h3 id="psh">'+(rev?'Schedule revision':'Schedule PYQs')+'</h3><p class="hint" style="margin:-6px 0 0">'+esc(c.n)+' · '+SUBS[c.s]+'</p>'+
+    '<fieldset class="kinds"><legend>'+(rev?'Years to revise':'Years to solve')+'</legend><div class="pqyc">'+rows+'</div></fieldset>'+
+    '<label class="f">Minutes<input type="number" name="dur" id="ps-dur" min="5" max="480" step="5" value="'+d0+'"><small>About 25 minutes for each year. Change it if you work faster or slower.</small></label>'+
+    '<div class="quick">'+[30,60,90,120,150].map(function(m){return '<button type="button" class="btn sm" data-act="pq-dur" data-m="'+m+'">'+dur(m)+'</button>'}).join('')+'</div>'+
+    '<fieldset class="kinds"><legend>When</legend><div class="pqwh"><label><input type="radio" name="where" value="slot" checked>Next free slot on my calendar</label><label><input type="radio" name="where" value="day">A day I pick</label><label><input type="radio" name="where" value="bank">Just keep it in the bank for now</label></div></fieldset>'+
+    '<div class="grid3"><label class="f">Day<input type="date" name="date" id="ps-date" value="'+date+'" disabled></label><label class="f">Start<input type="time" name="start" id="ps-start" step="900" value="'+stv+'" disabled></label></div>'+
+    '<div class="actions"><button type="button" class="btn" data-act="close-ov">Cancel</button><span style="flex:1"></span><button type="submit" class="btn pri">Add task</button></div></form>');
+}
+function pqSchedSync(e){
+  var f=$('#psf');if(!f)return;
+  var t=e&&e.target;
+  if(t&&t.name==='where'){var d=f.where.value==='day';$('#ps-date').disabled=!d;$('#ps-start').disabled=!d}
+  if(t&&t.name==='yr'&&!$('#ps-dur').dataset.touched){
+    var k=f.querySelectorAll('[name=yr]:checked').length;$('#ps-dur').value=pqMin(Math.max(1,k));
+  }
+  if(t&&t.id==='ps-dur')t.dataset.touched='1';
+}
+function pqSaveSched(form){
+  var fd=new FormData(form),ov=ui.overlay||{},c=pqChap(ov.id);if(!c)return;
+  var ys=fd.getAll('yr').map(Number).filter(Boolean);
+  if(!ys.length){toast('Pick at least one year.');return}
+  var rev=ov.mode==='rev',d=clamp(Math.round((+fd.get('dur')||60)/5)*5,5,480),where=String(fd.get('where')||'slot');
+  var t=pqTask(c,ys,rev,d),date=String(fd.get('date')||''),msg='';
+  closeOv();
+  if(where==='day'&&date){
+    var tv=String(fd.get('start')||''),p=tv?tv.split(':').map(Number):null,s=p?clamp(p[0]*60+p[1],T0,T1-15):findSlot(date,d,360,null);
+    if(s+d>T1)t.dur=T1-s;
+    t.date=date;t.start=s;ui.sel=date;msg='Added “'+t.title+'” on '+shortDate(date);
+  }
+  mutate(function(){
+    state.tasks.push(t);rebuild();
+    if(where==='slot'){var q=planSlot(t);if(q){t.date=q.date;t.start=q.start;ui.sel=q.date;rebuild();msg='Scheduled “'+t.title+'” on '+shortDate(q.date)+' at '+clock(q.start)}else msg='No free slot in the next 6 weeks, so it is in the bank.'}
+    else if(where==='bank')msg='Added “'+t.title+'” to the bank';
+  },function(){return msg});
+}
+function pqBulk(mode){
+  pqPrep();
+  var P=ui.pq,ys=pqYears(),lists={P:[],C:[],M:[]};
+  pqChaps(P.sub).forEach(function(c){var t=[];ys.forEach(function(y){if(pqCell(c,y).st==='todo')t.push(y)});if(t.length)lists[c.s].push({c:c,y:t})});
+  var order=[],i=0,more=true;
+  while(more){more=false;['P','C','M'].forEach(function(k){if(lists[k][i]){order.push(lists[k][i]);more=true}});i++}
+  if(!order.length){toast('Everything is already planned or done.');return}
+  var made=[];
+  mutate(function(){
+    order.forEach(function(x){var t=pqTask(x.c,x.y,false,pqMin(x.y.length));state.tasks.push(t);made.push(t)});
+    rebuild();
+    if(mode==='slot')made.forEach(function(t){var p=planSlot(t);if(p){t.date=p.date;t.start=p.start;rebuild()}});
+  },function(){
+    var n=made.filter(function(t){return t.date}).length;
+    return mode==='slot'?'Added '+made.length+' tasks and scheduled '+n+' in free slots'+(n<made.length?'. The other '+(made.length-n)+' are in the bank.':''):'Added '+made.length+' tasks to the bank';
+  });
+}
+function pqEditOv(keep){
+  var sc=keep&&$('#ov .sheet')?$('#ov .sheet').scrollTop:0;
+  ui.overlay={kind:'pyqe'};
+  var cfg=state.pq.cfg,cur=pqYears(),last=pqLast(),all=[];
+  for(var y=last;y>=last-9;y--)all.push(y);
+  var chips='<div class="pqcfg">'+all.map(function(y){return '<button type="button" class="btn sm" data-act="pq-yr" data-y="'+y+'" aria-pressed="'+(cur.indexOf(y)>=0)+'">'+y+'</button>'}).join('')+'</div>';
+  var list=['P','C','M'].map(function(k){
+    return '<h4>'+SUBS[k]+'</h4>'+pqAll().filter(function(c){return c.s===k}).map(function(c){
+      var custom=cfg.c.some(function(x){return x.id===c.id});
+      return '<label><input type="checkbox" data-act="pq-vis" data-c="'+c.id+'"'+(cfg.x.indexOf(c.id)<0?' checked':'')+'>'+esc(c.n)+(custom?'<button type="button" class="x" data-act="pq-delch" data-c="'+c.id+'" aria-label="Remove '+esc(c.n)+'">\u00d7</button>':'')+'</label>';
+    }).join('');
+  }).join('');
+  openOv('<div class="sheet" id="pef" role="dialog" aria-modal="true" aria-labelledby="peh">'+
+    '<h3 id="peh">Years &amp; chapters</h3>'+
+    '<div class="f"><span>Paper years to track</span><small>Pick the JEE Main years you want in the grid. The default is the last five.</small>'+chips+'<div class="acts"><button type="button" class="btn sm" data-act="pq-reset">Back to the last 5 years</button></div></div>'+
+    '<div class="f"><span>Chapters</span><small>Untick a chapter to hide it. Your progress stays saved.</small><div class="pqcl">'+list+'</div></div>'+
+    '<form id="pac" class="f" autocomplete="off"><span>Add a chapter</span><div class="grid3" style="grid-template-columns:110px minmax(0,1fr) auto"><select name="s" aria-label="Subject" style="height:38px;border:1px solid var(--line-strong);border-radius:7px;background:var(--surface);padding:0 8px;color:var(--ink)"><option value="P">Physics</option><option value="C">Chemistry</option><option value="M">Maths</option></select><input name="n" maxlength="60" placeholder="Chapter name" aria-label="Chapter name" required><button class="btn pri" type="submit">Add</button></div></form>'+
+    '<div class="actions"><span style="flex:1"></span><button type="button" class="btn pri" data-act="close-ov">Done</button></div></div>');
+  var s=$('#ov .sheet');if(s&&sc)s.scrollTop=sc;
+}
+function pqAddChap(form){
+  var fd=new FormData(form),n=String(fd.get('n')||'').trim(),s=String(fd.get('s')||'P');
+  if(!n)return;
+  pqCfg(function(g){g.c=g.c.concat([{id:'x'+uid(),s:s,n:n.slice(0,60)}])});
+  pqEditOv(true);
+}
+function pqAct(a,el){
+  var P=ui.pq;
+  switch(a){
+    case 'pq-tab':P.tab=el.dataset.v;render();break;
+    case 'pq-sub':P.sub=el.dataset.v;render();break;
+    case 'pq-hide':P.hide=!P.hide;render();break;
+    case 'pq-tf':P.tf=el.dataset.v;render();break;
+    case 'pq-go':P.tab='todo';P.tf=el.dataset.v;render();break;
+    case 'pq-cell':pqTap(el.dataset.k);break;
+    case 'pq-chap':pqChapOv(el.dataset.c);break;
+    case 'pq-sched':pqSchedOv(el.dataset.c,el.dataset.m||'solve');break;
+    case 'pq-bulk':pqBulk(el.dataset.m);break;
+    case 'pq-slot':autoPlace(el.dataset.id);break;
+    case 'pq-edit':pqEditOv();break;
+    case 'pq-dur':{var d=$('#ps-dur');if(d){d.value=el.dataset.m;d.dataset.touched='1'}break}
+    case 'pq-alldone':document.querySelectorAll('#pcf select').forEach(function(s){s.value='done'});break;
+    case 'pq-yr':{
+      var y=+el.dataset.y,cur=pqYears(),i=cur.indexOf(y);
+      if(i>=0){if(cur.length<2){toast('Keep at least one year.');break}cur.splice(i,1)}else cur.push(y);
+      pqCfg(function(g){g.y=cur.slice().sort(function(a,b){return b-a})});pqEditOv(true);break;
+    }
+    case 'pq-reset':pqCfg(function(g){g.y=null});pqEditOv(true);break;
+    case 'pq-vis':{
+      var id=el.dataset.c,on=el.checked;
+      pqCfg(function(g){g.x=g.x.filter(function(z){return z!==id});if(!on)g.x.push(id)});pqEditOv(true);break;
+    }
+    case 'pq-delch':{
+      var cid=el.dataset.c;
+      pqCfg(function(g){g.c=g.c.filter(function(z){return z.id!==cid});g.x=g.x.filter(function(z){return z!==cid})});pqEditOv(true);break;
+    }
+  }
 }
 
 /* mutations */
@@ -1239,10 +1785,11 @@ function periodLabel(){
 }
 function renderControls(){
   var nb=bank().filter(function(t){return !snoozed(t)}).length;
-  var seg=['month','week','day','bank','tests','review'].map(function(v){return '<button data-act="view" data-v="'+v+'" aria-pressed="'+(ui.view===v)+'">'+v[0].toUpperCase()+v.slice(1)+(v==='bank'&&nb?' <span class="num bkn">'+nb+'</span>':'')+'</button>'}).join('');
+  var seg=['month','week','day','bank','tests','pyq','review'].map(function(v){return '<button data-act="view" data-v="'+v+'" aria-pressed="'+(ui.view===v)+'">'+(v==='pyq'?'PYQ':v[0].toUpperCase()+v.slice(1))+(v==='bank'&&nb?' <span class="num bkn">'+nb+'</span>':'')+'</button>'}).join('');
   var h='<div class="seg" role="group" aria-label="View">'+seg+'</div>';
   if(ui.view==='bank')h+='<h2 class="th">Backlog bank</h2><span class="sp"></span><button class="btn" data-act="clean-up">Clean up</button><button class="btn" data-act="plan-open">Plan from the bank</button><button class="btn pri" data-act="add-bank">+ Add item</button>';
   else if(ui.view==='tests')h+='<h2 class="th">Tests and results</h2><span class="sp"></span><button class="btn" data-act="import">Import schedule</button><button class="btn pri" data-act="add-test">+ Add test</button>';
+  else if(ui.view==='pyq')h+='<h2 class="th">PYQ tracker<small class="mut" style="font-weight:500;font-size:12px;margin-left:8px">JEE Main, last '+pqYears().length+' years</small></h2><span class="sp"></span><button class="btn" data-act="pq-edit">Years &amp; chapters</button>';
   else if(ui.view==='review'&&ui.rv==='insights')h+='<h2 class="th">Review</h2><span class="sp"></span><button class="btn" data-act="free-open">Study now</button><button class="btn pri" data-act="plan-open">Plan my day</button>';
   else h+='<div class="nav"><button class="ib" data-act="prev" aria-label="Previous">\u2039</button><h2>'+periodLabel()+'</h2><button class="ib" data-act="next" aria-label="Next">\u203a</button></div>'+
     '<button class="btn" data-act="today">Today</button><button class="btn" data-act="find" title="Search the bank and the calendar (press /)">Find</button><button class="btn" data-act="xc-toggle" aria-pressed="'+ui.xc+'" title="Colour the days that have a test">Exam colours</button><span class="sp"></span>'+
@@ -1251,7 +1798,7 @@ function renderControls(){
 }
 function renderSummary(){
   var el=$('#summary');
-  if(ui.view==='day'||ui.view==='tests'||ui.view==='review'||ui.view==='bank'){el.hidden=true;el.innerHTML='';return}
+  if(ui.view==='day'||ui.view==='tests'||ui.view==='review'||ui.view==='bank'||ui.view==='pyq'){el.hidden=true;el.innerHTML='';return}
   el.hidden=false;
   var dates=[],S=state.settings,i;
   if(ui.view==='week'){var a=startOfWeek(ui.sel);for(i=0;i<7;i++)dates.push(addDays(a,i))}
@@ -2714,10 +3261,10 @@ function nextTask(){
 }
 function renderCal(){
   var el=$('#cal'),prev=$('#tlw')?$('#tlw').scrollTop:null;
-  el.className='cal'+(ui.view==='tests'||ui.view==='review'||ui.view==='bank'?' plain':'');
-  el.innerHTML=ui.view==='month'?monthHTML():ui.view==='week'?weekHTML():ui.view==='day'?dayHTML():ui.view==='bank'?bankViewHTML():ui.view==='review'?reviewHTML():renderTestsView();
+  el.className='cal'+(ui.view==='tests'||ui.view==='review'||ui.view==='bank'||ui.view==='pyq'?' plain':'');
+  el.innerHTML=ui.view==='month'?monthHTML():ui.view==='week'?weekHTML():ui.view==='day'?dayHTML():ui.view==='bank'?bankViewHTML():ui.view==='review'?reviewHTML():ui.view==='pyq'?pqHTML():renderTestsView();
   if(ui.view==='bank'){ui.tlKey=null;renderBankParts();return}
-  if(ui.view==='review'){ui.tlKey=null;return}
+  if(ui.view==='review'||ui.view==='pyq'){ui.tlKey=null;return}
   if(ui.view==='tests'){ui.tlKey=null;drawCharts();return}
   if(ui.view==='day'){
     var w=$('#tlw');
@@ -2797,7 +3344,7 @@ function renderPanel(){
   $('#panel').innerHTML=h;
 }
 function render(){
-  var tv=ui.view==='tests'||ui.view==='review'||ui.view==='bank';
+  var tv=ui.view==='tests'||ui.view==='review'||ui.view==='bank'||ui.view==='pyq';
   FX.before();
   renderTop();renderBanner();renderControls();
   $('#panel').hidden=tv;$('.layout').classList.toggle('nopanel',tv);
@@ -3640,6 +4187,7 @@ document.addEventListener('click',function(e){
   var el=e.target.closest('[data-act]');if(!el)return;
   var a=el.dataset.act,id=el.dataset.id;
   if(ui.suppress&&(a==='edit')){return}
+  if(a.indexOf('pq-')===0){pqAct(a,el);return}
   switch(a){
     case 'view':ui.view=el.dataset.v;ui.menu=ui.confirm=null;render();break;
     case 'prev':case 'next':{
@@ -3769,6 +4317,9 @@ document.addEventListener('dblclick',function(e){
 document.addEventListener('submit',function(e){
   e.preventDefault();
   if(e.target.id==='tf')saveTask(e.target);
+  else if(e.target.id==='pcf')pqSaveChap(e.target);
+  else if(e.target.id==='psf')pqSaveSched(e.target);
+  else if(e.target.id==='pac')pqAddChap(e.target);
   else if(e.target.id==='sf')saveSettings(e.target);
   else if(e.target.id==='xf')saveTest(e.target);
   else if(e.target.id==='rf')saveResult(e.target);
@@ -3791,6 +4342,7 @@ document.addEventListener('submit',function(e){
 });
 document.addEventListener('change',function(e){
   var t=e.target;
+  if(t.closest&&t.closest('#psf')){pqSchedSync(e);return}
   if(t.closest&&t.closest('#lf')){
     if(t.id==='lf-rest')t.dataset.touched='1';
     if(t.name==='p')lfSync($('#lf'));

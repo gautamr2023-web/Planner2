@@ -929,7 +929,7 @@ var bank=function(){return state.tasks.filter(function(t){return !t.date})};
 function eff(t){
   if(!t.done)return 0;
   var l=t.log;if(!l)return t.dur;
-  if(l.m!=null)return Math.max(0,Math.min(l.m,Math.round(t.dur*1.5)));
+  if(l.m!=null)return Math.max(0,Math.min(l.m,720));
   if(l.p!=null)return Math.round(t.dur*l.p/100);
   return t.dur;
 }
